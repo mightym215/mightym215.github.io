@@ -99,13 +99,14 @@ section[id]{scroll-margin-top:84px}
 
 h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance;letter-spacing:-.02em}
 h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-height:1.08}
-.kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-size:.875rem;font-weight:600;letter-spacing:.02em;color:var(--accent)}
-.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
-.sec-head{display:grid;justify-items:center;gap:16px;margin-bottom:clamp(36px,5vw,60px);text-align:center}
-.sec-head .kicker{margin:0}
-.sec-head .kicker::after{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
-.sec-head h2{font-size:clamp(2.2rem,5.4vw,3.8rem);font-weight:830;font-stretch:122%;letter-spacing:-.035em;line-height:1}
-.sec-sub{color:var(--muted);max-width:56ch}
+/* section heads: a top head (title left, note right) for the wide project grid, and a side head that stays put while its content scrolls */
+.sec-head{display:grid;grid-template-columns:auto minmax(0,26rem);justify-content:space-between;align-items:end;gap:14px clamp(24px,5vw,72px);margin-bottom:clamp(32px,4.5vw,52px)}
+.sec-head h2{font-size:clamp(2.1rem,4.8vw,3.4rem);font-weight:830;font-stretch:122%;letter-spacing:-.035em;line-height:1}
+.sec-sub{color:var(--muted);max-width:46ch}
+.split{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);align-items:start;gap:28px clamp(32px,6vw,84px)}
+.side-head{position:sticky;top:104px;display:grid;gap:14px}
+.side-head h2{font-size:clamp(2rem,3.1vw,2.55rem);font-weight:830;font-stretch:120%;letter-spacing:-.03em;line-height:1.03}
+.side-head .sec-sub{max-width:34ch}
 .section{padding-block:clamp(72px,10vw,120px)}
 .section.alt{background:var(--bg-alt);border-block:1px solid var(--line)}
 
@@ -206,7 +207,8 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .facts dd small{display:block;margin-top:2px;color:var(--muted);font-weight:400;font-size:.875rem}
 
 /* project cards */
-.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.proj-grid{display:grid;gap:24px}
+.proj-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:var(--shadow)}
 .cover{position:relative;aspect-ratio:16/10;padding:max(38px,6%) 7% 0;overflow:hidden;isolation:isolate}
@@ -231,11 +233,27 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .card-role{display:flex;align-items:center;gap:7px;margin-top:-6px;color:var(--faint);font-size:.9rem}
 .card-role .ic{width:15px;height:15px}
 .card-desc{color:var(--muted);font-size:.98rem;line-height:1.6}
-.wins{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.wins li{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.93rem;line-height:1.5}
-.wins .ic{width:16px;height:16px;margin-top:3px;color:var(--accent)}
+.wins{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:9px}
+.wins li{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;line-height:1.5}
+.wins .ic{width:16px;height:16px;margin-top:4px;color:var(--accent)}
 .card-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:auto;padding-top:6px}
 
+/* wide card (MatchPoint): real screenshot on the left, write up on the right */
+.card.wide{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.card.wide .cover{aspect-ratio:auto;display:flex;align-items:center;min-height:340px;padding:40px 7%}
+.card.wide .cover .browser{width:100%;border-bottom:1px solid rgba(255,255,255,.18);border-radius:12px}
+
+/* compact cards (internal IBM work, no screenshots to show): a short color band instead of a full cover */
+.proj-trio .card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0} /* subgrid keeps the three color bands the same height */
+.proj-trio .card:hover{transform:none;border-color:var(--line);box-shadow:none}
+.proj-trio .tcover{aspect-ratio:auto;justify-content:flex-start;padding:22px 24px 24px}
+.proj-trio .tc{gap:4px}
+.proj-trio .tc-icon{width:40px;height:40px;margin-bottom:14px;border-radius:11px}
+.proj-trio .tc-icon .ic{width:20px;height:20px}
+.proj-trio .tc-big{font-size:clamp(1.7rem,2.5vw,2.05rem)}
+.proj-trio .tc-label{font-size:.93rem}
+.proj-trio .card h3{font-size:clamp(1.25rem,1.9vw,1.4rem)}
+.proj-trio .card-body{padding:22px 24px 24px}
 
 
 /* title covers (private projects) and real screenshot covers */
@@ -262,6 +280,8 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .card.featured .card-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(24px,4vw,48px)}
 .fb-col{display:flex;flex-direction:column;gap:14px;min-width:0}
 .fb-col .card-role{margin-top:-6px}
+.fb-col .wins{padding-top:0;border-top:0}
+.fb-col .card-links{margin-top:6px}
 .tag.onair{gap:8px;white-space:nowrap;background:color-mix(in srgb,#FFC24B 16%,transparent);color:#FFC24B}
 :root[data-theme="light"] .tag.onair{background:#FFF1D2;color:#8A5600}
 .tag.onair .pulse{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
@@ -272,56 +292,43 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .building b{display:block;font-weight:600}
 .building span{display:block;color:var(--muted);font-size:.95rem}
 
-/* experience timeline */
-.tl{list-style:none;position:relative;max-width:940px;margin:0 auto;padding:0 0 0 64px;display:grid;gap:28px}
-.tl::before{content:"";position:absolute;left:21px;top:28px;bottom:28px;width:2px;background:var(--line)}
-.job{position:relative;min-width:0}
-.job-node{position:absolute;left:-64px;top:24px;display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--line-2);border-radius:50%;background:var(--bg);color:var(--muted)}
-.job-node .ic{width:19px;height:19px}
-.job-node.next{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 5px var(--accent-bg)}
-.job-card{padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
-.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 24px}
-.job-title{display:flex;align-items:center;gap:10px;font-size:clamp(1.25rem,2.3vw,1.6rem);font-weight:780;font-stretch:115%;line-height:1.2}
-.job-title .ic{width:20px;height:20px;color:var(--muted)}
-.job-org{margin-top:4px;padding-left:30px;color:var(--muted);font-weight:500}
-.job-when{display:grid;justify-items:end;gap:5px;color:var(--muted);font-size:.9rem}
+/* experience, leadership and skills sit unboxed beside their headings: type and hairlines, no cards */
+.rows{--row-pad:30px;list-style:none;margin:0;padding:0;min-width:0}
+.rows > *{padding-block:var(--row-pad);border-top:1px solid var(--line)}
+.rows > :first-child{padding-top:0;border-top:0}
+.rows > :last-child{padding-bottom:0}
+
+.job-head{display:grid;gap:10px}
+.job-title{font-size:clamp(1.3rem,2.2vw,1.6rem);font-weight:780;font-stretch:115%;line-height:1.2}
+.job-org{margin-top:5px;color:var(--muted);font-weight:500}
+.job-when{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--muted);font-size:.9rem}
 .job-when span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .job-when .ic{width:16px;height:16px}
-.job-sum{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);line-height:1.6}
-.job-points{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-.job-points li{position:relative;padding:12px 16px 12px 36px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--muted);font-size:.96rem;line-height:1.55}
-.job-points li::before{content:"";position:absolute;left:17px;top:1.28em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.job-sum{margin-top:18px;font-size:1.08rem;line-height:1.6}
+.job-points{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:11px}
+.job-points li{position:relative;padding-left:20px;color:var(--muted);font-size:.97rem;line-height:1.55}
+.job-points li::before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .job-points b{color:var(--fg);font-weight:600}
-.job-card .stack{margin-top:18px}
+.job .stack{margin-top:20px}
 
-/* recognition */
-.rec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:940px;margin-inline:auto}
-.rec{display:flex;flex-direction:column;gap:10px;min-width:0;padding:24px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);transition:border-color .2s,transform .2s}
-.rec:hover{border-color:var(--line-2);transform:translateY(-2px)}
-.rec-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
-.rec-when{color:var(--faint);font-size:.8rem;font-variant-numeric:tabular-nums}
-.rec h3{font-size:1.15rem;font-weight:720;font-stretch:108%;line-height:1.25}
-.rec p{color:var(--muted);font-size:.95rem;line-height:1.55}
-.rec .text-link{margin-top:auto;padding-top:6px}
-.certs{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:20px;padding:20px 24px;border:1px dashed var(--line-2);border-radius:var(--r-lg)}
-.certs-h{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.certs-h .ic{width:18px;height:18px;color:var(--accent)}
-.certs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.certs li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--raised);font-size:.875rem}
+.rec-list{--row-pad:22px}
+.rec{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 24px}
+.rec-when{padding-top:4px;color:var(--faint);font-size:.85rem;font-variant-numeric:tabular-nums}
+.rec h3{font-size:1.18rem;font-weight:720;font-stretch:108%;line-height:1.25}
+.rec p{margin-top:6px;color:var(--muted);font-size:.97rem;line-height:1.55}
+.rec .text-link{margin-top:10px}
 
-/* skills */
-.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.skill{min-width:0;padding:24px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
-.skill-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.skill h3{font-family:var(--f-body);font-size:1.05rem;font-weight:600;letter-spacing:0}
-.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);font-size:.875rem}
+.skills{--row-pad:17px}
+.skills > div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:4px 24px}
+.skills dt{font-weight:600}
+.skills dd{margin:0;color:var(--muted)}
+.inline{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.inline li:not(:last-child)::after{content:",";margin-right:.38em}
 
 /* contact */
 .contact{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:end;padding:clamp(32px,6vw,72px);border-radius:28px;color:var(--on-brand);background:radial-gradient(90% 120% at 100% 0%,var(--brand-hi) 0%,transparent 58%),linear-gradient(150deg,var(--brand) 0%,var(--brand-lo) 100%)}
 .contact::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;aspect-ratio:1;border:1px dashed rgba(255,255,255,.22);border-radius:50%;pointer-events:none}
 .contact > *{position:relative;z-index:1;min-width:0}
-.contact .kicker{color:var(--on-brand-soft)}
 .contact h2{font-size:clamp(2.1rem,4.6vw,3.4rem);font-stretch:115%}
 .contact-copy p{margin-top:16px;max-width:48ch;color:var(--on-brand-soft);font-size:1.0625rem}
 .email-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:10px 10px 10px 16px;border:1px solid rgba(255,255,255,.28);border-radius:14px;background:rgba(0,0,0,.14)}
@@ -346,31 +353,54 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 @media (max-width:980px){
   .links,.nav-cta{display:none}
   .menu-btn{display:grid}
-  .hero-grid{grid-template-columns:1fr}
-  .hero-photo{order:-1;width:min(64%,290px);margin:30px auto 8px}
+  /* small screens lead with the name: the portrait shrinks to a badge beside the status tag */
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .hero-photo{order:-1;display:flex;align-items:center;gap:18px;justify-self:start;width:auto;margin:0}
+  .portrait{flex:none;width:clamp(92px,19vw,136px)}
+  .portrait img{box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line-2)}
+  .orbit{display:none}
+  .photo-tags{margin-top:0}
   .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
   .glance li:nth-child(3){border-left:0}
   .glance li:nth-child(n+3){border-top:1px solid var(--line)}
-  .about-grid,.contact{grid-template-columns:1fr}
-  .rec-grid,.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-grid,.contact,.split{grid-template-columns:1fr}
+  .side-head{position:static}
+  .proj-trio{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:981px){.mobile-nav{display:none!important}}
-@media (max-width:820px){.proj-grid{grid-template-columns:1fr}.card.featured .card-body{grid-template-columns:1fr}.mq-cover{height:clamp(220px,52vw,400px);padding:30px 4% 0}.mq-home{flex-basis:54%}.mq-app{flex-basis:34%;width:34%}}
+@media (max-width:820px){
+  .sec-head{grid-template-columns:1fr}
+  .card.featured .card-body,.card.wide{grid-template-columns:1fr}
+  .card.wide .cover{display:block;aspect-ratio:16/10;min-height:0;padding:max(38px,6%) 7% 0}
+  .card.wide .cover .browser{border-bottom:0;border-radius:12px 12px 0 0}
+  .mq-cover{height:clamp(220px,52vw,400px);padding:30px 4% 0}
+  .mq-home{flex-basis:54%}
+  .mq-app{flex-basis:34%;width:34%}
+}
+@media (max-width:680px){.proj-trio{grid-template-columns:1fr}}
 @media (max-width:600px){
   .glance{grid-template-columns:1fr}
   .glance li + li{border-left:0;border-top:1px solid var(--line)}
-  .rec-grid,.skill-grid{grid-template-columns:1fr}
-  .facts div{grid-template-columns:1fr;gap:4px}
+  .facts div,.skills > div,.rec{grid-template-columns:1fr}
+  .rec-when{padding-top:0}
   .ptag{padding:7px 12px;font-size:.8rem}
-  .photo-tags{margin-top:40px}
   .loc{width:100%;margin-left:0}
   .hero-cta .btn{flex:1 1 auto}
   .brand-name{display:none}
-  .tl{padding-left:0}
-  .tl::before,.job-node{display:none}
-  .job-head{flex-direction:column}
-  .job-when{justify-items:start}
 }
+
+/* one entrance, on load: the introduction settles in from top to bottom, then nothing else moves on its own */
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy > *,.hero-photo,.glance{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy > :nth-child(2){animation-delay:.07s}
+  .hero-copy > :nth-child(3){animation-delay:.14s}
+  .hero-copy > :nth-child(4){animation-delay:.21s}
+  .hero-copy > :nth-child(5){animation-delay:.28s}
+  .hero-copy > :nth-child(6){animation-delay:.35s}
+  .hero-photo{animation-delay:.12s}
+  .glance{animation-delay:.45s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
 </style>
 </head>
 <body>
@@ -492,7 +522,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
   <section class="section" id="about">
     <div class="wrap about-grid">
       <div class="about-copy">
-        <p class="kicker">About me</p>
         <h2>I build software people actually use.</h2>
         <p>Lately that means <strong>AI agents</strong>. I care most about the parts that make them trustworthy: structured outputs, real evaluations, logs you can read, and a human approval step before anything important happens.</p>
         <p>Since May 2025 I've been at <strong>IBM</strong> on the Financial Services Market team, building RAG and gen AI services, turning manual work into automated pipelines, and connecting our demo catalog to AI agents over MCP.</p>
@@ -512,7 +541,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
   <section class="section alt" id="projects">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">Selected work</p>
         <h2>Featured projects</h2>
         <p class="sec-sub">Five things I've designed and shipped, from agent systems to tools people used every day. Each card says exactly what I did.</p>
       </div>
@@ -532,6 +560,10 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
             <h3>Marquee</h3>
             <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Solo build, because I love movies</p>
             <p class="card-desc">An AI movie concierge. Tell it your mood and an AI agent I built finds films through my own MCP server for TMDB and Letterboxd. It reads your diary and ratings, so it never suggests something you've already seen.</p>
+            <div class="card-links">
+              <a class="btn btn-sm btn-primary" href="https://marquee-rdgp.onrender.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Live demo</a>
+              <a class="btn btn-sm" href="https://github.com/mightym215/marquee" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+            </div>
             </div>
             <div class="fb-col">
             <ul class="wins">
@@ -542,8 +574,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
             </ul>
             <ul class="stack" aria-label="Tech stack"><li>TypeScript</li><li>MCP</li><li>Claude API</li><li>React 19</li><li>Express</li><li>GraphQL</li><li>WebSockets</li><li>Apex</li><li>TMDB API</li><li>Vitest</li></ul>
             <div class="card-links">
-              <a class="btn btn-sm btn-primary" href="https://marquee-rdgp.onrender.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Live demo</a>
-              <a class="btn btn-sm" href="https://github.com/mightym215/marquee" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
               <a class="text-link" href="https://github.com/mightym215/marquee/blob/main/apps/api/eval-reports/RESULTS.md" target="_blank" rel="noopener">Benchmark results<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               <a class="text-link" href="https://github.com/mightym215/marquee/tree/main/integrations/salesforce" target="_blank" rel="noopener">Agentforce integration<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               <a class="text-link" href="https://github.com/mightym215/marquee#why-i-built-this" target="_blank" rel="noopener">Why I built it<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
@@ -552,7 +582,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
           </div>
         </article>
 
-        <article class="card">
+        <article class="card wide">
           <div class="cover cv-green shot-cover">
             <figure class="browser shot">
               <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">matchpoint · coordinator dashboard</span></div>
@@ -576,6 +606,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
           </div>
         </article>
 
+        <div class="proj-trio">
         <article class="card">
           <div class="cover cv-warm tcover">
             <div class="tc">
@@ -590,7 +621,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
             <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Product lead, team of six</p>
             <p class="card-desc">A visual design mode for IBM Bob. Click any element in a running React app, and Bob gets the file path, styles, and design context it needs to edit the right source file.</p>
             <ul class="wins">
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Led a team of six to 1st place out of 8 teams</li>
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Owned the problem, personas, success metrics, pitch, and demo script</li>
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Built the MCP server, with guardrails that limit writes to allowlisted file paths</li>
             </ul>
@@ -616,7 +646,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
             <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Designed, built, and shipped</p>
             <p class="card-desc">A gamified onboarding platform for IBM's intern class, with streaks, XP, badges, a daily word puzzle, and an admin side for program leads.</p>
             <ul class="wins">
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>About 30 interns used it every day for nine weeks</li>
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Three tier role based access and IBM SSO, with same day fixes in production</li>
             </ul>
             <ul class="stack" aria-label="Tech stack"><li>Next.js</li><li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>Supabase</li><li>IBM Code Engine</li></ul>
@@ -650,6 +679,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
             </div>
           </div>
         </article>
+        </div>
       </div>
 
       <div class="after-projects">
@@ -660,115 +690,105 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
   </section>
 
   <section class="section" id="experience">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Career</p>
+    <div class="wrap split">
+      <div class="side-head">
         <h2>Experience</h2>
         <p class="sec-sub">Building production AI and automation at IBM while finishing my Computer Science degree at Penn State.</p>
       </div>
-      <ol class="tl">
+      <ol class="rows">
         <li class="job">
-          <span class="job-node next"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
-          <article class="job-card">
-            <div class="job-head">
-              <div>
-                <h3 class="job-title"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg>Customer Success Engineer Co-op</h3>
-                <p class="job-org">IBM · FSM Emerging Engineers, AI and Automation</p>
-              </div>
-              <div class="job-when"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>May 2025 to present</span><span><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>Hybrid</span></div>
+          <div class="job-head">
+            <div>
+              <h3 class="job-title">Customer Success Engineer Co-op</h3>
+              <p class="job-org">IBM · FSM Emerging Engineers, AI and Automation</p>
             </div>
-            <p class="job-sum">I build gen AI services, agent integrations, and automation for IBM's Financial Services Market team, from RAG search over governance documents to pipelines that keep our demo catalog in sync.</p>
-            <ul class="job-points">
-              <li>Built an enterprise RAG service across 2,300+ governance documents that cut proposal first draft time <b>86%</b>, from 3 hours to 25 minutes, for 12 pilot users.</li>
-              <li>Tuned vector retrieval to <b>93% top 3 accuracy</b> at 120 ms on a 1,400 question benchmark, and added PII redaction and domain routing.</li>
-              <li>Built a scheduled OpenShift pipeline that syncs analytics across <b>1,700+ demos</b>, replacing a six step weekly manual process with a Helm managed Kubernetes CronJob.</li>
-              <li>Deployed a containerized gen AI microservice on IBM Cloud that cut artifact triage time <b>55%</b>.</li>
-              <li>Exposed our demo catalog to AI agents through API and token endpoints, enabling discovery over MCP.</li>
-              <li>Took ownership of CRAFT, an internal full stack AI tool for RFP and compliance questions.</li>
-            </ul>
-            <ul class="stack" aria-label="Tech used"><li>Python</li><li>RAG</li><li>Vector search</li><li>OpenShift</li><li>Kubernetes</li><li>Helm</li><li>Docker</li><li>MCP</li><li>watsonx Orchestrate</li></ul>
-            <p style="margin-top:16px"><span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Received a full time return offer</span></p>
-          </article>
+            <div class="job-when"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>May 2025 to present</span><span><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>Hybrid</span></div>
+          </div>
+          <p class="job-sum">I build gen AI services, agent integrations, and automation for IBM's Financial Services Market team, from RAG search over governance documents to pipelines that keep our demo catalog in sync.</p>
+          <ul class="job-points">
+            <li>Built an enterprise RAG service across 2,300+ governance documents that cut proposal first draft time <b>86%</b>, from 3 hours to 25 minutes, for 12 pilot users.</li>
+            <li>Tuned vector retrieval to <b>93% top 3 accuracy</b> at 120 ms on a 1,400 question benchmark, and added PII redaction and domain routing.</li>
+            <li>Built a scheduled OpenShift pipeline that syncs analytics across <b>1,700+ demos</b>, replacing a six step weekly manual process with a Helm managed Kubernetes CronJob.</li>
+            <li>Deployed a containerized gen AI microservice on IBM Cloud that cut artifact triage time <b>55%</b>.</li>
+            <li>Exposed our demo catalog to AI agents through API and token endpoints, enabling discovery over MCP.</li>
+            <li>Took ownership of CRAFT, an internal full stack AI tool for RFP and compliance questions.</li>
+          </ul>
+          <ul class="stack" aria-label="Tech used"><li>Python</li><li>RAG</li><li>Vector search</li><li>OpenShift</li><li>Kubernetes</li><li>Helm</li><li>Docker</li><li>MCP</li><li>watsonx Orchestrate</li></ul>
+          <p style="margin-top:16px"><span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Received a full time return offer</span></p>
         </li>
         <li class="job">
-          <span class="job-node"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span>
-          <article class="job-card">
-            <div class="job-head">
-              <div>
-                <h3 class="job-title"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>B.S. Computer Science</h3>
-                <p class="job-org">Penn State · College of Engineering</p>
-              </div>
-              <div class="job-when"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Graduating May 2027</span><span><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>University Park, PA</span></div>
+          <div class="job-head">
+            <div>
+              <h3 class="job-title">B.S. Computer Science</h3>
+              <p class="job-org">Penn State · College of Engineering</p>
             </div>
-            <p class="job-sum">Minor in Entrepreneurship and Innovation · GPA 3.66</p>
-            <ul class="job-points">
-              <li><b>Coursework:</b> Data Structures and Algorithms, Operating Systems, Theory of Computation, Communication Networks, Computer Organization and Design</li>            </ul>
-          </article>
+            <div class="job-when"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Graduating May 2027</span><span><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>University Park, PA</span></div>
+          </div>
+          <p class="job-sum">Minor in Entrepreneurship and Innovation · GPA 3.66</p>
+          <ul class="job-points">
+            <li><b>Coursework:</b> Data Structures and Algorithms, Operating Systems, Theory of Computation, Communication Networks, Computer Organization and Design</li>
+          </ul>
         </li>
       </ol>
     </div>
   </section>
 
   <section class="section alt" id="recognition" aria-labelledby="rec-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Leadership</p>
+    <div class="wrap split">
+      <div class="side-head">
         <h2 id="rec-h">Leadership and programs</h2>
         <p class="sec-sub">Programs I was selected for and the communities I help lead.</p>
       </div>
-      <div class="rec-grid">
-        <article class="rec">
-          <div class="rec-top"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></span><span class="rec-when">Since 2023</span></div>
-          <h3>A. James Clark Scholar</h3>
-          <p>Selected as one of 10 College of Engineering students each year for a full ride scholarship. I mentor our 40 scholar cohort.</p>
-          <a class="text-link" href="https://www.engr.psu.edu/clark-scholars/" target="_blank" rel="noopener">About the program<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-        </article>
-        <article class="rec">
-          <div class="rec-top"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="rec-when">Since 2024</span></div>
-          <h3>MLT Career Prep Fellow</h3>
-          <p>A Management Leadership for Tomorrow fellowship covering technical prep, career coaching, and industry mentorship.</p>
-          <a class="text-link" href="https://mlt.org/" target="_blank" rel="noopener">About MLT<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-        </article>
-        <article class="rec">
-          <div class="rec-top"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span class="rec-when">Since 2025</span></div>
-          <h3>Engineering Ambassador</h3>
-          <p>Coordinated 5 campus STEM days and managed 14 volunteers, with 95% teacher satisfaction. Built 6 demo kits that 2 other ambassador teams adopted.</p>
-        </article>
-        <article class="rec">
-          <div class="rec-top"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="rec-when">Penn State</span></div>
-          <h3>CSP Leadership Council</h3>
-          <p>Mentorship and Scholarship Support role on the council.</p>
-        </article>
-      </div>
+      <ul class="rows rec-list">
+        <li class="rec">
+          <span class="rec-when">Since 2023</span>
+          <div>
+            <h3>A. James Clark Scholar</h3>
+            <p>Selected as one of 10 College of Engineering students each year for a full ride scholarship. I mentor our 40 scholar cohort.</p>
+            <a class="text-link" href="https://www.engr.psu.edu/clark-scholars/" target="_blank" rel="noopener">About the program<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </li>
+        <li class="rec">
+          <span class="rec-when">Since 2024</span>
+          <div>
+            <h3>MLT Career Prep Fellow</h3>
+            <p>A Management Leadership for Tomorrow fellowship covering technical prep, career coaching, and industry mentorship.</p>
+            <a class="text-link" href="https://mlt.org/" target="_blank" rel="noopener">About MLT<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </li>
+        <li class="rec">
+          <span class="rec-when">Since 2025</span>
+          <div>
+            <h3>Engineering Ambassador</h3>
+            <p>Coordinated 5 campus STEM days and managed 14 volunteers, with 95% teacher satisfaction. Built 6 demo kits that 2 other ambassador teams adopted.</p>
+          </div>
+        </li>
+        <li class="rec">
+          <span class="rec-when">Penn State</span>
+          <div>
+            <h3>CSP Leadership Council</h3>
+            <p>Mentorship and Scholarship Support role on the council.</p>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section class="section" id="skills">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Skills</p>
+    <div class="wrap split">
+      <div class="side-head">
         <h2>What I build with</h2>
         <p class="sec-sub">The languages, frameworks, and platforms behind my work.</p>
       </div>
-      <div class="skill-grid">
-        <div class="skill"><div class="skill-h"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-code-2"/></svg></span><h3>Languages</h3></div><ul class="chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>Apex</li><li>C</li><li>SQL</li><li>HTML/CSS</li><li>Bash</li></ul></div>
-        <div class="skill"><div class="skill-h"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><h3>AI and agents</h3></div><ul class="chips"><li>Anthropic API</li><li>Tool calling</li><li>Model Context Protocol</li><li>Agentforce</li><li>RAG</li><li>Vector search</li><li>LLM evals</li><li>watsonx Orchestrate</li></ul></div>
-        <div class="skill"><div class="skill-h"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Frontend</h3></div><ul class="chips"><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>Carbon Design System</li></ul></div>
-        <div class="skill"><div class="skill-h"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></span><h3>Backend and data</h3></div><ul class="chips"><li>FastAPI</li><li>Node.js</li><li>Express</li><li>Fastify</li><li>REST APIs</li><li>GraphQL</li><li>WebSockets</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Supabase</li></ul></div>
-        <div class="skill"><div class="skill-h"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></span><h3>Cloud and DevOps</h3></div><ul class="chips"><li>Docker</li><li>Kubernetes</li><li>OpenShift</li><li>Helm</li><li>GitHub Actions</li><li>IBM Cloud</li><li>IBM Code Engine</li><li>Linux</li></ul></div>
-        <div class="skill"><div class="skill-h"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span><h3>Practices</h3></div><ul class="chips"><li>Automated testing</li><li>CI/CD</li><li>Git</li><li>Debugging</li><li>OAuth2 and OIDC</li><li>PII redaction</li><li>Observability</li><li>Code review</li></ul></div>
-      </div>
-      <div class="certs">
-        <span class="certs-h"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>IBM credentials</span>
-        <ul>
-          <li>IBM AI Associate Data Scientist</li>
-          <li>IBM Bob Intermediate</li>
-          <li>watsonx.data Technical Sales Intermediate</li>
-          <li>watsonx.data Intelligence Data Governance Technical</li>
-          <li>IBM Technology Zone Fundamentals</li>
-          <li>IBMer watsonx Challenge 2025 and 2026</li>
-        </ul>
-      </div>
+      <dl class="rows skills">
+        <div><dt>Languages</dt><dd><ul class="inline"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>Apex</li><li>C</li><li>SQL</li><li>HTML/CSS</li><li>Bash</li></ul></dd></div>
+        <div><dt>AI and agents</dt><dd><ul class="inline"><li>Anthropic API</li><li>Tool calling</li><li>Model Context Protocol</li><li>Agentforce</li><li>RAG</li><li>Vector search</li><li>LLM evals</li><li>watsonx Orchestrate</li></ul></dd></div>
+        <div><dt>Frontend</dt><dd><ul class="inline"><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>Carbon Design System</li></ul></dd></div>
+        <div><dt>Backend and data</dt><dd><ul class="inline"><li>FastAPI</li><li>Node.js</li><li>Express</li><li>Fastify</li><li>REST APIs</li><li>GraphQL</li><li>WebSockets</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Supabase</li></ul></dd></div>
+        <div><dt>Cloud and DevOps</dt><dd><ul class="inline"><li>Docker</li><li>Kubernetes</li><li>OpenShift</li><li>Helm</li><li>GitHub Actions</li><li>IBM Cloud</li><li>IBM Code Engine</li><li>Linux</li></ul></dd></div>
+        <div><dt>Practices</dt><dd><ul class="inline"><li>Automated testing</li><li>CI/CD</li><li>Git</li><li>Debugging</li><li>OAuth2 and OIDC</li><li>PII redaction</li><li>Observability</li><li>Code review</li></ul></dd></div>
+        <div><dt>IBM credentials</dt><dd><ul class="inline"><li>IBM AI Associate Data Scientist</li><li>IBM Bob Intermediate</li><li>watsonx.data Technical Sales Intermediate</li><li>watsonx.data Intelligence Data Governance Technical</li><li>IBM Technology Zone Fundamentals</li><li>IBMer watsonx Challenge 2025 and 2026</li></ul></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -776,7 +796,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
     <div class="wrap">
       <div class="contact">
         <div class="contact-copy">
-          <p class="kicker">Contact</p>
           <h2>Let's build something together.</h2>
           <p>I'm looking for 2027 new grad roles in software and AI engineering. If you're hiring, or you just want to talk about agents, email is the fastest way to reach me.</p>
         </div>
