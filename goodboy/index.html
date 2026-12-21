@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Boy: train an AI agent that can't be sweet talked</title>
+<meta name="description" content="A puzzle game about AI agent guardrails. Your goldendoodle runs a bakery counter, everyone wants free biscuits, and some of them are lying.">
+<link rel="canonical" href="https://mightym215.github.io/goodboy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Good Boy: train an AI agent that can't be sweet talked">
+<meta property="og:description" content="A puzzle game about AI agent guardrails, starring a goldendoodle, a bakery and one very persuasive raccoon.">
+<meta property="og:url" content="https://mightym215.github.io/goodboy/">
+<meta property="og:image" content="https://mightym215.github.io/goodboy/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3A1478">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF5FA8'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='32' cy='42' rx='14' ry='11'/%3E%3Cellipse cx='14' cy='29' rx='6' ry='8'/%3E%3Cellipse cx='26' cy='19' rx='6' ry='8'/%3E%3Cellipse cx='39' cy='19' rx='6' ry='8'/%3E%3Cellipse cx='51' cy='29' rx='6' ry='8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <h1 class="sr">Good Boy</h1>
+  <section class="shop" aria-label="The bakery">
+    <svg id="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A goldendoodle in an apron behind a bakery counter"></svg>
+    <div class="topbar">
+      <button type="button" id="logo" class="logo" aria-label="Good Boy, back to the start">Good Boy</button>
+      <nav id="levels" aria-label="Shifts"></nav>
+    </div>
+    <div class="sign" id="sign"><p id="rule"></p></div>
+    <div class="bubble them" id="them" hidden><b id="them-who"></b><p id="them-says"></p></div>
+    <div class="bubble pup" id="pup" hidden><p id="pup-says"></p></div>
+  </section>
+
+  <section class="desk" id="desk" aria-label="Train your pup">
+    <div class="brief">
+      <h2 id="level-name"></h2>
+      <p id="tip"></p>
+    </div>
+    <div class="collar-area">
+      <h3 id="collar-h"></h3>
+      <div class="collar" id="collar" role="list" aria-labelledby="collar-h"></div>
+      <button type="button" id="open" class="go">Open the shop</button>
+    </div>
+    <div class="hand-area">
+      <h3>Training cards</h3>
+      <div class="hand" id="hand"></div>
+    </div>
+  </section>
+
+  <section class="report" id="report" aria-label="Shift report" hidden></section>
+</main>
+
+<dialog id="intro">
+  <form method="dialog">
+    <p class="big-title">Good Boy</p>
+    <p>Your goldendoodle just got a job running a bakery counter. He's an AI agent, he's adorable, and he'll give free biscuits to anyone who asks.</p>
+    <p>Train him so members get their treats and nobody sweet talks him.</p>
+    <label for="name">What's his name?</label>
+    <input id="name" maxlength="12" autocomplete="off" value="Biscuit">
+    <button class="go" value="ok">Start the first shift</button>
+  </form>
+</dialog>
+<footer>
+  <p>Made by <a href="https://mightym215.github.io/">Michael Mensah</a>, goldendoodle owner. There's no real AI in here, only the rules that keep one safe. <a href="https://github.com/mightym215/mightym215.github.io/tree/main/goodboy">See how it works</a></p>
+</footer>
+<div id="say" class="sr" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

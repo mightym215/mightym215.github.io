@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof: bread that fits around class</title>
+<meta name="description" content="Tell Proof when you have class and when you want bread. It works out every step of your sourdough or focaccia so your hands are only needed when you are free.">
+<link rel="canonical" href="https://mightym215.github.io/proof/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proof: bread that fits around class">
+<meta property="og:description" content="A planner that schedules sourdough and focaccia around your week, with a dough you can watch rise.">
+<meta property="og:url" content="https://mightym215.github.io/proof/">
+<meta property="og:image" content="https://mightym215.github.io/proof/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFD02E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F3FE0'/%3E%3Cpath d='M8 48C8 26 18 16 32 16s24 10 24 32z' fill='%23FFE3A3'/%3E%3Ccircle cx='25' cy='36' r='3' fill='%231D1A4B'/%3E%3Ccircle cx='39' cy='36' r='3' fill='%231D1A4B'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <svg id="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="scene-title"><title id="scene-title">Your dough at the selected time</title></svg>
+  <div class="intro">
+    <h1>Proof</h1>
+    <p>Bread that fits around class.</p>
+  </div>
+  <div class="now" aria-live="off">
+    <p id="now-time"></p>
+    <p id="now-label"></p>
+  </div>
+  <div class="ride">
+    <button id="play" class="play" type="button" aria-label="Play the timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M7 4v16l13-8z"/></svg></button>
+    <div class="track">
+      <div class="bands" id="bands" aria-hidden="true"></div>
+      <input id="scrub" type="range" min="0" max="1" step="0.05" value="0" aria-label="Move through your bake">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="bake" aria-labelledby="bake-h">
+    <h2 id="bake-h">What are you baking?</h2>
+    <fieldset class="pick">
+      <legend class="sr">Bread</legend>
+      <label><input type="radio" name="recipe" value="sourdough" checked><span>Sourdough</span></label>
+      <label><input type="radio" name="recipe" value="focaccia"><span>Focaccia</span></label>
+    </fieldset>
+    <div class="row">
+      <span id="count-l">How many</span>
+      <div class="stepper" role="group" aria-labelledby="count-l">
+        <button type="button" id="less" aria-label="One fewer">&minus;</button>
+        <output id="count">1 loaf</output>
+        <button type="button" id="more" aria-label="One more">+</button>
+      </div>
+    </div>
+    <label class="row" for="target"><span>I want to eat it</span><input id="target" type="datetime-local" step="900"></label>
+    <div class="temp">
+      <label for="temp">My kitchen is <output id="temp-out">72&deg;F</output></label>
+      <input id="temp" type="range" min="60" max="88" value="72">
+      <p id="temp-note"></p>
+    </div>
+    <label class="row" for="proof"><span>Where it proofs</span>
+      <select id="proof"><option value="auto">Whatever fits best</option><option value="counter">On the counter</option><option value="cold">In the fridge</option></select>
+    </label>
+    <div class="row sleep"><span id="sleep-l">I'm asleep</span>
+      <div role="group" aria-labelledby="sleep-l"><select id="sleep-from" aria-label="Asleep from"></select> to <select id="sleep-to" aria-label="Asleep until"></select></div>
+    </div>
+  </section>
+
+  <section class="week" aria-labelledby="week-h">
+    <div class="week-top">
+      <h2 id="week-h">When are you busy?</h2>
+      <button type="button" id="clear" class="quiet">Clear the week</button>
+    </div>
+    <p id="week-note">This is a sample schedule. Tap or drag to paint your own classes, work and practice.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="plan" aria-labelledby="plan-h">
+    <div id="plan-head" aria-live="polite">
+      <h2 id="plan-h">Your plan</h2>
+      <p id="plan-sum"></p>
+    </div>
+    <div id="fix" hidden><button type="button" id="use-next" class="big"></button></div>
+    <ol id="steps"></ol>
+    <button type="button" id="ics" class="big">Add to my calendar</button>
+  </section>
+
+  <section class="stuff" aria-labelledby="stuff-h">
+    <h2 id="stuff-h">What goes in</h2>
+    <table><thead class="sr"><tr><th>Ingredient</th><th>Grams</th><th>Percent of flour</th></tr></thead><tbody id="ings"></tbody></table>
+    <p>Times are an estimate from your kitchen temperature. Trust the dough: it's ready when it's puffy, jiggly and has grown by about half or more.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://mightym215.github.io/">Michael Mensah</a>, who likes baking focaccia and sourdough. <a href="https://github.com/mightym215/mightym215.github.io/tree/main/proof">See how it works</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
