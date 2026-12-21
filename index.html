@@ -525,14 +525,14 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
         <h2>I build software people actually use.</h2>
         <p>Lately that means <strong>AI agents</strong>. I care most about the parts that make them trustworthy: structured outputs, real evaluations, logs you can read, and a human approval step before anything important happens.</p>
         <p>Since May 2025 I've been at <strong>IBM</strong> on the Financial Services Market team, building RAG and gen AI services, turning manual work into automated pipelines, and connecting our demo catalog to AI agents over MCP.</p>
-        <p>Outside of work I build my own agent projects, like <strong>Marquee</strong>, an AI movie concierge that came straight out of my love for film. I also mentor in the Clark Scholars program, and I'm building <strong>SteadyMe</strong>, an AI planner for college students, through my entrepreneurship minor.</p>
+        <p>Outside of work I build my own agent projects, like <strong>Marquee</strong>, an AI movie concierge that came straight out of my love for film. I also mentor in the Clark Scholars program, and I'm building <strong>SteadyMe</strong>, a planner for college students that began in my entrepreneurship minor.</p>
       </div>
       <dl class="facts" aria-label="Quick facts">
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>Based in</dt><dd>State College, PA</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Studying</dt><dd>B.S. Computer Science, Penn State<small>Minor in Entrepreneurship and Innovation</small></dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Graduating</dt><dd>May 2027</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg>Right now</dt><dd>Customer Success Engineer Co-op, IBM</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Building</dt><dd>SteadyMe, an AI planner for students</dd></div>
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Building</dt><dd><a href="https://mightym215.github.io/steadyme/" target="_blank" rel="noopener">SteadyMe</a>, a planner for students</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Off the clock</dt><dd>Watching movies (<a href="https://letterboxd.com/mightym215/" target="_blank" rel="noopener">my Letterboxd</a>), baking, raising my first puppy, and keeping my succulents alive</dd></div>
       </dl>
     </div>
@@ -559,7 +559,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
             <div class="card-meta"><span class="tag onair"><i class="pulse" aria-hidden="true"></i>Live · personal project</span><span class="year">2026</span></div>
             <h3>Marquee</h3>
             <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Solo build, because I love movies</p>
-            <p class="card-desc">An AI movie concierge. Tell it your mood and an AI agent I built finds films through my own MCP server for TMDB and Letterboxd. It reads your diary and ratings, so it never suggests something you've already seen.</p>
+            <p class="card-desc">An AI movie concierge. Tell it your mood and an AI agent I built finds films through my own MCP server for TMDB and Letterboxd. It reads your diary and ratings to skip what you've already seen.</p>
             <div class="card-links">
               <a class="btn btn-sm btn-primary" href="https://marquee-rdgp.onrender.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Live demo</a>
               <a class="btn btn-sm" href="https://github.com/mightym215/marquee" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
@@ -583,6 +583,56 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
         </article>
 
         <article class="card wide">
+          <div class="cover shot-cover" style="background:#D4145A">
+            <figure class="browser shot">
+              <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">mightym215.github.io/turncoat</span></div>
+              <img src="turncoat.jpg" width="920" height="600" loading="lazy" alt="Turncoat replaying a bug it found in MatchPoint, step by step: one cut off reply from the model, and the same person gets the same email twice">
+            </figure>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag onair"><i class="pulse" aria-hidden="true"></i>Live · open source</span><span class="year">2026</span></div>
+            <h3>Turncoat</h3>
+            <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>Solo build</p>
+            <p class="card-desc">A testing tool for AI agents. It takes the model's place, works against your code, and shows the shortest way it got something bad through. I ran it on my own projects and it found real bugs.</p>
+            <ul class="wins">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Found that one cut off reply made MatchPoint email the same people twice. All 40 tests had passed</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>The fixes it led to take Marquee from 3 of 7 safety rules held to 7 of 7, over 2,000 hostile runs</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Speaks the Claude and OpenAI APIs, so it can test agents in any language with no code changes</li>
+            </ul>
+            <ul class="stack" aria-label="Tech stack"><li>JavaScript</li><li>Node</li><li>Claude API format</li><li>OpenAI API format</li><li>Property based testing</li><li>GitHub Actions</li></ul>
+            <div class="card-links">
+              <a class="btn btn-sm btn-primary" href="https://mightym215.github.io/turncoat/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>See it work</a>
+              <a class="btn btn-sm" href="https://github.com/mightym215/turncoat" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <div class="cover shot-cover" style="background:#5540E0">
+            <figure class="browser shot">
+              <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">mightym215.github.io/steadyme</span></div>
+              <img src="steadyme.jpg" width="920" height="600" loading="lazy" alt="SteadyMe after a new Wednesday shift: one study session moves, sixteen stay put, and the reason is listed beside the week">
+            </figure>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag onair"><i class="pulse" aria-hidden="true"></i>Live · try it now</span><span class="year">2026</span></div>
+            <h3>SteadyMe</h3>
+            <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Started as a class startup project, built solo</p>
+            <p class="card-desc">A planner for college students that fixes your week when plans change. Type "I picked up a shift Thursday 5 to 9" and it shows what has to move and why, then waits for your yes.</p>
+            <ul class="wins">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Leaves 95% of sessions where they were after a surprise shift, across 500 simulated weeks. Starting over leaves 16%</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Says exactly how short you are when work won't fit, checked against brute force</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Reads Canvas and Google calendar files, and nothing leaves your browser</li>
+            </ul>
+            <ul class="stack" aria-label="Tech stack"><li>JavaScript</li><li>Constraint scheduling</li><li>Simulated annealing</li><li>iCalendar</li><li>Node test runner</li><li>GitHub Actions</li></ul>
+            <div class="card-links">
+              <a class="btn btn-sm btn-primary" href="https://mightym215.github.io/steadyme/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Try it</a>
+              <a class="btn btn-sm" href="https://github.com/mightym215/steadyme" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card wide">
           <div class="cover cv-green shot-cover">
             <figure class="browser shot">
               <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">matchpoint · coordinator dashboard</span></div>
@@ -593,7 +643,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
             <div class="card-meta"><span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>Personal project</span><span class="year">2026</span></div>
             <h3>MatchPoint</h3>
             <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Solo build</p>
-            <p class="card-desc">Multi agent mentorship matching for the 40 student Clark Scholars cohort at Penn State. Three agents match pairs, draft first meeting agendas, and nudge quiet pairs, and nothing is sent until a coordinator approves it.</p>
+            <p class="card-desc">Multi agent mentorship matching for the 40 student Clark Scholars cohort at Penn State. Three agents match pairs, draft first meeting agendas, and nudge quiet pairs, and a coordinator approves every match.</p>
             <ul class="wins">
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Scored 499 pairs in a live run and proposed 25 matches with no conflicts</li>
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Hand labeled eval harness with precision@k, plus 40+ tests in CI</li>
@@ -602,54 +652,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
             <div class="card-links">
               <a class="btn btn-sm btn-primary" href="https://github.com/mightym215/matchpoint" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
               <a class="btn btn-sm" href="https://github.com/mightym215/matchpoint#agentic-design" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>How it works</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card wide">
-          <div class="cover shot-cover" style="background:#FF5FA8">
-            <figure class="browser shot">
-              <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">mightym215.github.io/goodboy</span></div>
-              <img src="goodboy/card.jpg" width="920" height="600" loading="lazy" alt="Good Boy: a raccoon in a trench coat sweet talks a goldendoodle in an apron, whose eyes have turned into hearts as he hands over a biscuit">
-            </figure>
-          </div>
-          <div class="card-body">
-            <div class="card-meta"><span class="tag onair"><i class="pulse" aria-hidden="true"></i>Live · play it now</span><span class="year">2026</span></div>
-            <h3>Good Boy</h3>
-            <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>Personal project, inspired by my goldendoodle</p>
-            <p class="card-desc">A puzzle game about AI agent guardrails. Your goldendoodle runs a bakery counter, everyone wants free biscuits, and some of them are lying. Train him so nobody sweet talks him.</p>
-            <ul class="wins">
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Eight levels on instructions, action filters, grounding, memory and human approval</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A brute force solver proves every level is winnable and really needs the idea it teaches</li>
-            </ul>
-            <ul class="stack" aria-label="Tech stack"><li>JavaScript</li><li>SVG</li><li>Node test runner</li><li>GitHub Actions</li></ul>
-            <div class="card-links">
-              <a class="btn btn-sm btn-primary" href="goodboy/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a>
-              <a class="btn btn-sm" href="https://github.com/mightym215/mightym215.github.io/tree/main/goodboy" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card wide">
-          <div class="cover shot-cover" style="background:#FFD02E">
-            <figure class="browser shot">
-              <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">mightym215.github.io/proof</span></div>
-              <img src="proof/card.jpg" width="920" height="600" loading="lazy" alt="Proof: a smiling ball of dough rising in a glass bowl under a purple night sky, above a timeline of the whole bake">
-            </figure>
-          </div>
-          <div class="card-body">
-            <div class="card-meta"><span class="tag onair"><i class="pulse" aria-hidden="true"></i>Live · try it now</span><span class="year">2026</span></div>
-            <h3>Proof</h3>
-            <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Personal project, because I bake sourdough and focaccia</p>
-            <p class="card-desc">Bread that fits around class. Paint your busy hours, say when you want to eat, and it plans every step for times you're free. Then watch the dough rise as you scrub through the bake.</p>
-            <ul class="wins">
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Dynamic programming scheduler that adjusts for kitchen temperature and picks counter or fridge</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Checked against brute force on 200 random schedules, and exports to your calendar</li>
-            </ul>
-            <ul class="stack" aria-label="Tech stack"><li>JavaScript</li><li>Dynamic programming</li><li>SVG</li><li>iCalendar</li></ul>
-            <div class="card-links">
-              <a class="btn btn-sm btn-primary" href="proof/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Try it</a>
-              <a class="btn btn-sm" href="https://github.com/mightym215/mightym215.github.io/tree/main/proof" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
             </div>
           </div>
         </article>
@@ -731,7 +733,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
       </div>
 
       <div class="after-projects">
-        <div class="building"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></span><div><b>Currently building SteadyMe</b><span>An AI planner for college students, started through my entrepreneurship minor.</span></div></div>
+        <div class="building"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></span><div><b>Currently building SteadyMe</b><span>A planner for college students, started through my entrepreneurship minor. <a href="https://mightym215.github.io/steadyme/" target="_blank" rel="noopener">The first version is live</a>.</span></div></div>
         <a class="btn btn-sm" href="https://github.com/mightym215" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>More on GitHub<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
       </div>
     </div>
