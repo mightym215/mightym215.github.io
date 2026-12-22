@@ -173,7 +173,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .hero-photo{position:relative;justify-self:center;width:min(100%,420px);margin:28px}
 .portrait{position:relative;aspect-ratio:1;border-radius:50%}
 .portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line-2),var(--shadow)}
-@keyframes spin{to{transform:rotate(360deg)}}
+
 .photo-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:46px}
 .ptag{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);font-size:.875rem;font-weight:600;line-height:1.2;white-space:nowrap}
 .ptag .ic{width:16px;height:16px;color:var(--warm)}
@@ -459,6 +459,32 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
   .proj-grid .card .cover img{transition:scale .5s ease}
   .proj-grid .card:hover .cover img,.proj-grid .card:focus-within .cover img{scale:1.025}
 }
+
+/* Contour print behind the portrait */
+.contours{position:absolute;pointer-events:none;top:0;right:0;width:60%;height:100%;color:var(--accent);opacity:.21;mask-image:linear-gradient(90deg,transparent,#000 68%)}
+.brand .mono{background:none;color:var(--accent);width:43px}
+.mono svg{width:100%;height:auto}
+.hero .intro{max-width:50ch}
+@media(max-width:980px){.contours{width:100%;height:230px;mask-image:linear-gradient(0deg,transparent,#000)}}
+@media(min-width:981px){
+  .proj-grid>.wide:nth-child(odd){grid-template-columns:1.08fr .92fr}
+  .proj-grid>.wide:nth-child(odd) .cover{order:1}
+  .card.wide .card-body{justify-content:center;padding:clamp(30px,3.5vw,54px)}
+  .card:is(.featured,.wide) h3{font-size:clamp(2rem,3vw,2.8rem);letter-spacing:-.045em}
+}
+/* Screenshot gallery */
+.zoom-shot{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;cursor:zoom-in}
+.zoom-shot span{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;background:#07120f;color:#fff;border:1px solid #ffffff60;border-radius:50%;width:44px;height:44px;font-size:23px;transition:transform .25s}
+.zoom-shot:is(:hover,:focus-visible) span{background:#82f5b5;color:#07120f;transform:rotate(12deg)}
+.zoom-shot:focus-visible{outline-offset:-5px}
+.viewer{background:var(--bg);color:var(--fg);border:1px solid var(--line-2);border-radius:14px;padding:12px;width:min(94vw,1040px);margin:auto;max-height:95vh}
+.viewer::backdrop{background:#020a08e8;backdrop-filter:blur(10px)}
+.viewer img{display:block;width:100%;height:72vh;height:72dvh;object-fit:contain;background:#050907;border-radius:6px}
+.viewer header{display:flex;align-items:center;gap:8px;padding-bottom:12px}
+.viewer strong{margin-right:auto;font-size:clamp(.85rem,2vw,1.15rem)}
+.viewer button{font:22px/1 system-ui;width:42px;height:42px;flex:none;border-radius:50%;background:var(--surface);color:var(--fg);border:1px solid var(--line-2);cursor:pointer}
+.viewer button:hover{color:var(--accent);border-color:currentColor}
+html:has(.viewer[open]){overflow:hidden}
 </style>
 </head>
 <body>
@@ -504,7 +530,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#home" aria-label="Michael Mensah, back to top"><span class="mono">MM</span><span class="brand-name">Michael Mensah</span></a>
+    <a class="brand" href="#home" aria-label="Michael Mensah, back to top"><span class="mono"><svg aria-hidden="true" viewBox="0 0 180 90" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"><use href="#mm-line" y="6"/></svg></span><span class="brand-name">Michael Mensah</span></a>
     <nav class="links" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
@@ -538,6 +564,17 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 
 <main>
   <section class="hero" id="home" aria-label="Introduction">
+    <svg class="contours" aria-hidden="true" viewBox="0 0 800 800" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".9">
+      <defs><path id="ridge" d="M-30 625 C275 660 95 94 376 142 S552 426 846 54"/>
+        <g id="ridges"><use href="#ridge" y="0"/><use href="#ridge" y="12"/><use href="#ridge" y="24"/><use href="#ridge" y="36"/><use href="#ridge" y="48"/><use href="#ridge" y="60"/><use href="#ridge" y="72"/><use href="#ridge" y="84"/></g>
+      </defs>
+      <use href="#ridges" y="-192"/>
+      <use href="#ridges" y="-96"/>
+      <use href="#ridges" y="0"/>
+      <use href="#ridges" y="96"/>
+      <use href="#ridges" y="192"/>
+      <use href="#ridges" y="288"/>
+    </svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>New grad · Class of 2027</span>
@@ -971,6 +1008,52 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
     try{navigator.clipboard.writeText(addr.textContent).then(function(){copyLabel.textContent='Copied';setTimeout(function(){copyLabel.textContent='Copy';},1800);},selectAddr);}
     catch(e){selectAddr();}
   });
+})();
+</script>
+<dialog class="viewer" aria-labelledby="shot-title">
+  <header>
+    <strong id="shot-title" aria-live="polite"></strong>
+    <button type="button" aria-label="Previous screenshot">←</button>
+    <button type="button" aria-label="Next screenshot">→</button>
+    <button type="button" aria-label="Close gallery" autofocus>×</button>
+  </header>
+  <img alt="">
+</dialog>
+<script>
+(function(){
+  const dialog = document.querySelector('.viewer');
+  if (!dialog.showModal) return;
+  const pictures = Array.from(document.querySelectorAll('.proj-grid .cover img'));
+  const image = dialog.querySelector('img');
+  const [back, forward, close] = dialog.querySelectorAll('button');
+  let current = 0;
+  function show(index){
+    current = (index + pictures.length) % pictures.length;
+    const photo = pictures[current];
+    const title = photo.closest('article').querySelector('h3').textContent;
+    dialog.querySelector('strong').textContent = title + ' · ' + (current + 1) + '/' + pictures.length;
+    image.alt = photo.alt;
+    image.src = photo.src;
+  }
+  pictures.forEach((photo, index) => {
+    const cover = photo.closest('.cover');
+    if (cover.querySelector('.zoom-shot')) return;
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'zoom-shot';
+    trigger.setAttribute('aria-label', 'View screenshots for ' + cover.closest('article').querySelector('h3').textContent);
+    trigger.innerHTML = '<span aria-hidden="true">⛶</span>';
+    trigger.onclick = () => { show(index); dialog.showModal(); };
+    cover.append(trigger);
+  });
+  back.onclick = () => show(current - 1);
+  forward.onclick = () => show(current + 1);
+  close.onclick = () => dialog.close();
+  dialog.onkeydown = e => {
+    if (e.key === 'ArrowLeft') back.click();
+    if (e.key === 'ArrowRight') forward.click();
+  };
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
 })();
 </script>
 </body>
