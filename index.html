@@ -28,60 +28,60 @@
    project cards with colored covers; experience timeline; recognition grid; grouped skills; green contact panel echoing the photo backdrop */
 :root{
   color-scheme:dark;
-  --bg:#0A0A0C;
-  --bg-alt:#0F0F12;
-  --surface:#141417;
-  --raised:#1B1B20;
-  --line:#26262C;
-  --line-2:#36363E;
-  --fg:#F3F3F1;
-  --muted:#A6A6AE;
-  --faint:#76767F;
-  --accent:#4FD1A5;
-  --accent-bg:rgba(79,209,165,.12);
-  --on-accent:#06120D;
-  --warm:#F0B072;
-  --warm-bg:rgba(240,176,114,.13);
-  --ok:#3DD68C;
-  --sel:#5B8CFF;
-  --brand-hi:#2A8A73;
-  --brand:#1F7D69;
-  --brand-lo:#134F42;
+  --bg:#0b1115;
+  --bg-alt:#10181e;
+  --surface:#151f26;
+  --raised:#1d2b32;
+  --line:#293740;
+  --line-2:#41545e;
+  --fg:#f5f8fa;
+  --muted:#c1ccd3;
+  --faint:#a1b2bd;
+  --accent:#69dfbb;
+  --accent-bg:#193932;
+  --on-accent:#06231c;
+  --warm:#f1ce91;
+  --warm-bg:#382f22;
+  --ok:#55d8ad;
+  --sel:#79dbf2;
+  --brand-hi:#126553;
+  --brand:#0c4d43;
+  --brand-lo:#082d30;
   --on-brand:#FFFFFF;
-  --on-brand-soft:rgba(255,255,255,.82);
-  --btn-bg:#F3F3F1;
-  --btn-fg:#0A0A0C;
-  --glow:rgba(42,138,115,.28);
+  --on-brand-soft:#e0f5ee;
+  --btn-bg:var(--accent);
+  --btn-fg:var(--on-accent);
+  --glow:rgba(31,160,139,.20);
   --shadow:0 24px 60px -30px rgba(0,0,0,.85);
   --f-display:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;
   --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --maxw:1160px;
   --gutter:clamp(16px,4vw,40px);
-  --r:16px;
-  --r-lg:22px;
+  --r:10px;
+  --r-lg:16px;
 }
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#FAFAF9;
-  --bg-alt:#F3F4F5;
-  --surface:#FFFFFF;
-  --raised:#F3F4F6;
-  --line:#E3E4E8;
-  --line-2:#D0D2D8;
-  --fg:#0B0B0D;
-  --muted:#52535B;
-  --faint:#787A83;
-  --accent:#0E7A5E;
-  --accent-bg:rgba(14,122,94,.09);
+  --bg:#fbfcfd;
+  --bg-alt:#f0f5f6;
+  --surface:#ffffff;
+  --raised:#eaf1f3;
+  --line:#dce5e8;
+  --line-2:#bccdd1;
+  --fg:#101e29;
+  --muted:#405461;
+  --faint:#526573;
+  --accent:#006e58;
+  --accent-bg:#def5ed;
   --on-accent:#FFFFFF;
-  --warm:#A65916;
-  --warm-bg:rgba(166,89,22,.10);
-  --ok:#13915A;
-  --sel:#2F6BFF;
-  --btn-bg:#0B0B0D;
-  --btn-fg:#FFFFFF;
-  --glow:rgba(42,138,115,.13);
-  --shadow:0 24px 50px -28px rgba(15,18,30,.30);
+  --warm:#80500e;
+  --warm-bg:#fff1d7;
+  --ok:#008564;
+  --sel:#006455;
+  --btn-bg:var(--accent);
+  --btn-fg:var(--on-accent);
+  --glow:rgba(62,193,160,.16);
+  --shadow:0 20px 46px -26px rgba(15,42,54,.22);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -115,7 +115,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .btn:hover{transform:translateY(-1px);border-color:var(--fg)}
 .btn .ic{width:18px;height:18px}
 .btn-primary{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
-.btn-primary:hover{border-color:var(--btn-bg);background:color-mix(in srgb,var(--btn-bg) 86%,var(--accent))}
+.btn-primary:hover{border-color:var(--btn-bg);background:color-mix(in srgb,var(--btn-bg) 88%,var(--fg))}
 .btn-sm{--h:40px;padding:0 16px;font-size:.9rem;border-radius:10px}
 .text-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;font-size:.95rem;text-decoration:none}
 .text-link:hover{text-decoration:underline;text-underline-offset:4px}
@@ -211,10 +211,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .card:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:var(--shadow)}
 .cover{position:relative;aspect-ratio:16/10;padding:max(38px,6%) 7% 0;overflow:hidden;isolation:isolate}
 .cover::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.5px);background-size:16px 16px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
-.cv-green{background:radial-gradient(90% 120% at 12% 0%,#38A889 0%,transparent 55%),linear-gradient(150deg,#1F7D69 0%,#0B2C25 100%)}
-.cv-warm{background:radial-gradient(90% 120% at 88% 0%,#F6BB72 0%,transparent 55%),linear-gradient(150deg,#B9662B 0%,#391C0A 100%)}
-.cv-violet{background:radial-gradient(90% 120% at 12% 0%,#A193FF 0%,transparent 55%),linear-gradient(150deg,#5A46D4 0%,#1B1344 100%)}
-.cv-blue{background:radial-gradient(90% 120% at 88% 0%,#79A3FF 0%,transparent 55%),linear-gradient(150deg,#2E56CC 0%,#0C1944 100%)}
 .cover-tag{position:absolute;top:10px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.32);color:rgba(255,255,255,.92);font-size:.7rem;font-weight:600;letter-spacing:.01em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .cover-tag .ic{width:12px;height:12px}
 .browser{margin:0;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
@@ -268,7 +264,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .card:hover .cover .browser.shot{transform:translateY(-6px)}
 
 /* featured card: Marquee */
-.cv-marquee{background:radial-gradient(80% 110% at 14% 0%,#FFC24B 0%,transparent 52%),linear-gradient(150deg,#8E1F2A 0%,#2A0A0F 60%,#140506 100%)}
 .card.featured{grid-column:1/-1}
 .mq-cover{aspect-ratio:auto;height:clamp(300px,46vw,540px);display:flex;justify-content:center;align-items:flex-start;gap:3.5%;padding:44px 5% 0}
 .mq-home{flex:0 0 56%;min-width:0;transition:transform .35s ease}
@@ -280,8 +275,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .fb-col .card-role{margin-top:-6px}
 .fb-col .wins{padding-top:0;border-top:0}
 .fb-col .card-links{margin-top:6px}
-.tag.onair{gap:8px;white-space:nowrap;background:color-mix(in srgb,#FFC24B 16%,transparent);color:#FFC24B}
-:root[data-theme="light"] .tag.onair{background:#FFF1D2;color:#8A5600}
+.tag.onair{gap:8px;background:var(--accent-bg);color:var(--accent)}
 .tag.onair .pulse{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,194,75,.55)}70%{box-shadow:0 0 0 7px rgba(255,194,75,0)}100%{box-shadow:0 0 0 0 rgba(255,194,75,0)}}
 
@@ -397,17 +391,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 
-/* Portfolio art direction: ink, mint and a four-peak MM signature. */
-:root{
-  --bg:#07120f; --bg-alt:#0b1b16; --surface:#10221c; --raised:#162e25;
-  --line:#233a31; --line-2:#395548; --fg:#faf8ee; --muted:#b3c4ba;
-  --accent:#82f5b5; --r-lg:12px; --r:9px;
-}
-:root[data-theme="light"]{
-  --bg:#faf9f1; --bg-alt:#eef3e9; --surface:#fffef9; --raised:#e5eee2;
-  --line:#d5dfd4; --line-2:#b2cabb; --fg:#0a271e; --muted:#41584f;
-  --accent:#006848;
-}
+/* Portrait and signature */
 .hero .chip,.hero .ptag{
   background:none; border:0; padding:0; color:var(--accent);
   font:600 .76rem/1.5 ui-monospace,monospace; letter-spacing:.075em; text-transform:uppercase;
@@ -416,9 +400,8 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .hero h1 .hi{font:500 1.35rem/1.4 var(--f-body);margin-bottom:.4em;color:var(--fg)}
 .surname{
   display:block; color:var(--accent); margin-left:-.035em;
-  font:italic 400 1.2em/.91 Georgia,'Times New Roman',serif;letter-spacing:-.07em;
+  font:italic 400 1.2em/.91 Georgia,'Times New Roman',serif;letter-spacing:-.055em;
 }
-.hero .btn-primary{--btn-bg:var(--accent);--btn-fg:var(--on-accent)}
 .hero .btn{border-radius:7px}
 .hero-photo{margin:0}
 .portrait{border-radius:0;isolation:isolate}
@@ -431,7 +414,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
   border:1px solid var(--accent);border-radius:48% 48% 4px 4px;
 }
 .signature{position:absolute;left:-10%;bottom:-5%;width:45%;height:auto;pointer-events:none;
-  color:#96ffc1;filter:drop-shadow(0 2px 3px #00241966);transform:rotate(-9deg)}
+  color:#86f4cc;filter:drop-shadow(0 2px 3px #00241966);transform:rotate(-9deg)}
 .photo-tags{margin-top:22px;justify-content:flex-end}
 .glance{border-inline:0;border-radius:0;background:transparent}
 .glance b{color:var(--accent);letter-spacing:-.035em}
@@ -461,7 +444,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 }
 
 /* Contour print behind the portrait */
-.contours{position:absolute;pointer-events:none;top:0;right:0;width:60%;height:100%;color:var(--accent);opacity:.21;mask-image:linear-gradient(90deg,transparent,#000 68%)}
+.contours{position:absolute;pointer-events:none;top:0;right:0;width:60%;height:100%;color:var(--accent);opacity:.16;mask-image:linear-gradient(90deg,transparent,#000 68%)}
 .brand .mono{background:none;color:var(--accent);width:43px}
 .mono svg{width:100%;height:auto}
 .hero .intro{max-width:50ch}
@@ -475,7 +458,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 /* Screenshot gallery */
 .zoom-shot{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;cursor:zoom-in}
 .zoom-shot span{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;background:#07120f;color:#fff;border:1px solid #ffffff60;border-radius:50%;width:44px;height:44px;font-size:23px;transition:transform .25s}
-.zoom-shot:is(:hover,:focus-visible) span{background:#82f5b5;color:#07120f;transform:rotate(12deg)}
+.zoom-shot:is(:hover,:focus-visible) span{background:var(--accent);color:var(--on-accent);transform:rotate(12deg)}
 .zoom-shot:focus-visible{outline-offset:-5px}
 .viewer{background:var(--bg);color:var(--fg);border:1px solid var(--line-2);border-radius:14px;padding:12px;width:min(94vw,1040px);margin:auto;max-height:95vh}
 .viewer::backdrop{background:#020a08e8;backdrop-filter:blur(10px)}
@@ -485,6 +468,26 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .viewer button{font:22px/1 system-ui;width:42px;height:42px;flex:none;border-radius:50%;background:var(--surface);color:var(--fg);border:1px solid var(--line-2);cursor:pointer}
 .viewer button:hover{color:var(--accent);border-color:currentColor}
 html:has(.viewer[open]){overflow:hidden}
+/* Muted mats keep the product screenshots in focus. */
+.mq-cover{background:linear-gradient(125deg,#514444,#24232d 68%,#1b242b)}
+.shot-cover{background:linear-gradient(135deg,#514451,#332e40)}
+.wide:nth-child(3) .shot-cover{background:linear-gradient(135deg,#485974,#252d46)}
+.shot-cover.cv-green{background:linear-gradient(135deg,#296459,#143339)}
+:root[data-theme="light"] .mq-cover{background:linear-gradient(120deg,#eaded3,#dddce0)}
+:root[data-theme="light"] .shot-cover{background:linear-gradient(135deg,#f3e4e6,#e1d9e6)}
+:root[data-theme="light"] .wide:nth-child(3) .shot-cover{background:linear-gradient(135deg,#e9e9fb,#ccdbea)}
+:root[data-theme="light"] .shot-cover.cv-green{background:linear-gradient(135deg,#dff2e9,#bcdcd7)}
+.proj-trio .tcover{background:linear-gradient(120deg,#103e3b,#132a32);color:#f6fffc}
+.tcover .tc-icon{color:#89ebcb;background:#ffffff0a;border-color:#ffffff38}
+.tcover.cv-warm .tc-icon{color:#ffda9f}
+.tcover .tc-label{color:#d6e6e9}
+.contact h2::before{background:repeating-linear-gradient(90deg,#92efd0 0 7px,transparent 7px 11px)}
+.hero .ptag{color:var(--fg)}
+.hero h1 .hi{color:var(--muted)}
+.portrait::before{opacity:.65}
+:root[data-theme="light"] .signature{color:#08483c;filter:drop-shadow(0 1px 1px #fff8)}
+:root[data-theme="light"] .card{box-shadow:0 8px 26px -16px #183e4830}
+:root[data-theme="light"] .card:hover{box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
@@ -681,7 +684,7 @@ html:has(.viewer[open]){overflow:hidden}
         </article>
 
         <article class="card wide">
-          <div class="cover shot-cover" style="background:#D4145A">
+          <div class="cover shot-cover">
             <figure class="browser shot">
               <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">mightym215.github.io/turncoat</span></div>
               <img src="turncoat.jpg" width="920" height="600" loading="lazy" alt="Turncoat replaying a bug it found in MatchPoint, step by step: one cut off reply from the model, and the same person gets the same email twice">
@@ -706,7 +709,7 @@ html:has(.viewer[open]){overflow:hidden}
         </article>
 
         <article class="card wide">
-          <div class="cover shot-cover" style="background:#5540E0">
+          <div class="cover shot-cover">
             <figure class="browser shot">
               <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">mightym215.github.io/steadyme</span></div>
               <img src="steadyme.jpg" width="920" height="600" loading="lazy" alt="SteadyMe after a new Wednesday shift: one study session moves, sixteen stay put, and the reason is listed beside the week">
