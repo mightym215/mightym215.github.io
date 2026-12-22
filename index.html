@@ -287,10 +287,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .tag.onair .pulse{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,194,75,.55)}70%{box-shadow:0 0 0 7px rgba(255,194,75,0)}100%{box-shadow:0 0 0 0 rgba(255,194,75,0)}}
 
-.after-projects{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:24px;padding:20px 24px;border:1px dashed var(--line-2);border-radius:var(--r-lg)}
-.building{display:flex;align-items:center;gap:14px;min-width:0}
-.building b{display:block;font-weight:600}
-.building span{display:block;color:var(--muted);font-size:.95rem}
+.after-projects{margin-top:28px}
 
 /* experience, leadership and skills sit unboxed beside their headings: type and hairlines, no cards */
 .rows{--row-pad:30px;list-style:none;margin:0;padding:0;min-width:0}
@@ -366,6 +363,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
   .about-grid,.contact,.split{grid-template-columns:1fr}
   .side-head{position:static}
   .proj-trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proj-trio .card:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media (min-width:981px){.mobile-nav{display:none!important}}
 @media (max-width:820px){
@@ -643,10 +641,10 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
             <div class="card-meta"><span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>Personal project</span><span class="year">2026</span></div>
             <h3>MatchPoint</h3>
             <p class="card-role"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Solo build</p>
-            <p class="card-desc">Multi agent mentorship matching for the 40 student Clark Scholars cohort at Penn State. Three agents match pairs, draft first meeting agendas, and nudge quiet pairs, and a coordinator approves every match.</p>
+            <p class="card-desc">Multi agent mentorship matching for the 40 student Clark Scholars cohort at Penn State. Three agents match pairs, draft first meeting agendas, and check in on quiet pairs. A coordinator approves every match and every email.</p>
             <ul class="wins">
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Scored 499 pairs in a live run and proposed 25 matches with no conflicts</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Hand labeled eval harness with precision@k, plus 40+ tests in CI</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Hand labeled eval harness with precision@k, plus 59 tests in CI</li>
             </ul>
             <ul class="stack" aria-label="Tech stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Pydantic</li><li>Anthropic API</li><li>Next.js</li><li>Docker</li></ul>
             <div class="card-links">
@@ -733,7 +731,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
       </div>
 
       <div class="after-projects">
-        <div class="building"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></span><div><b>Currently building SteadyMe</b><span>A planner for college students, started through my entrepreneurship minor. <a href="https://mightym215.github.io/steadyme/" target="_blank" rel="noopener">The first version is live</a>.</span></div></div>
         <a class="btn btn-sm" href="https://github.com/mightym215" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>More on GitHub<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
       </div>
     </div>
