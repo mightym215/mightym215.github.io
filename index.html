@@ -173,8 +173,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .hero-photo{position:relative;justify-self:center;width:min(100%,420px);margin:28px}
 .portrait{position:relative;aspect-ratio:1;border-radius:50%}
 .portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line-2),var(--shadow)}
-.orbit{position:absolute;inset:-24px;border-radius:50%;border:1px dashed var(--line-2);animation:spin 70s linear infinite;pointer-events:none}
-.orbit i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-bg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .photo-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:46px}
 .ptag{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);font-size:.875rem;font-weight:600;line-height:1.2;white-space:nowrap}
@@ -355,7 +353,6 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
   .hero-photo{order:-1;display:flex;align-items:center;gap:18px;justify-self:start;width:auto;margin:0}
   .portrait{flex:none;width:clamp(92px,19vw,136px)}
   .portrait img{box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line-2)}
-  .orbit{display:none}
   .photo-tags{margin-top:0}
   .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
   .glance li:nth-child(3){border-left:0}
@@ -399,6 +396,69 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
   .glance{animation-delay:.45s}
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* Portfolio art direction: ink, mint and a four-peak MM signature. */
+:root{
+  --bg:#07120f; --bg-alt:#0b1b16; --surface:#10221c; --raised:#162e25;
+  --line:#233a31; --line-2:#395548; --fg:#faf8ee; --muted:#b3c4ba;
+  --accent:#82f5b5; --r-lg:12px; --r:9px;
+}
+:root[data-theme="light"]{
+  --bg:#faf9f1; --bg-alt:#eef3e9; --surface:#fffef9; --raised:#e5eee2;
+  --line:#d5dfd4; --line-2:#b2cabb; --fg:#0a271e; --muted:#41584f;
+  --accent:#006848;
+}
+.hero .chip,.hero .ptag{
+  background:none; border:0; padding:0; color:var(--accent);
+  font:600 .76rem/1.5 ui-monospace,monospace; letter-spacing:.075em; text-transform:uppercase;
+}
+.hero h1{font-size:clamp(3rem,8.4vw,6.35rem);letter-spacing:-.065em;line-height:.93}
+.hero h1 .hi{font:500 1.35rem/1.4 var(--f-body);margin-bottom:.4em;color:var(--fg)}
+.surname{
+  display:block; color:var(--accent); margin-left:-.035em;
+  font:italic 400 1.2em/.91 Georgia,'Times New Roman',serif;letter-spacing:-.07em;
+}
+.hero .btn-primary{--btn-bg:var(--accent);--btn-fg:var(--on-accent)}
+.hero .btn{border-radius:7px}
+.hero-photo{margin:0}
+.portrait{border-radius:0;isolation:isolate}
+.portrait img{
+  display:block; border-radius:48% 48% 4px 4px;box-shadow:none;
+  border:1px solid var(--line-2);
+}
+.portrait::before{
+  content:""; position:absolute; inset:-3% -3% 3% 3%;z-index:-1;
+  border:1px solid var(--accent);border-radius:48% 48% 4px 4px;
+}
+.signature{position:absolute;left:-10%;bottom:-5%;width:45%;height:auto;pointer-events:none;
+  color:#96ffc1;filter:drop-shadow(0 2px 3px #00241966);transform:rotate(-9deg)}
+.photo-tags{margin-top:22px;justify-content:flex-end}
+.glance{border-inline:0;border-radius:0;background:transparent}
+.glance b{color:var(--accent);letter-spacing:-.035em}
+.section h2{letter-spacing:-.05em}
+.section h2::before{
+  content:"";display:block;width:42px;height:9px;margin-bottom:18px;
+  transform:skewX(-28deg);background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 11px);
+}
+.card:focus-within,.proj-grid .card:hover{border-color:var(--accent)}
+@media (min-width:981px){
+  .hero-grid{padding-block:clamp(52px,5vw,72px)}
+  .hero-photo{width:min(94%,412px)}
+}
+@media (max-width:980px){
+  .hero h1{font-size:clamp(2.8rem,16vw,5.8rem)}
+  .hero-photo{margin-left:10px;gap:24px}
+  .hero .photo-tags{margin:0;justify-content:flex-start}
+  .hero .ptag{font-size:.68rem;letter-spacing:.035em}
+  .hero-grid{padding-block:36px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .signature,.portrait::before{transition:transform .45s ease}
+  .portrait:hover::before{transform:translate(1.5%,-1.5%)}
+  .portrait:hover .signature{transform:translateY(-6%) rotate(-5deg)}
+  .proj-grid .card .cover img{transition:scale .5s ease}
+  .proj-grid .card:hover .cover img,.proj-grid .card:focus-within .cover img{scale:1.025}
+}
 </style>
 </head>
 <body>
@@ -481,7 +541,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>New grad · Class of 2027</span>
-        <h1><span class="hi">Hi, I'm</span>Michael Mensah<span class="dot">.</span></h1>
+        <h1><span class="hi">Hi, I'm</span>Michael <span class="surname">Mensah.</span></h1>
         <p class="role">Software engineer building AI agents and the systems that make them reliable.</p>
         <p class="intro">I'm a Computer Science senior at Penn State and a Customer Success Engineer Co-op at IBM, where I ship internal tools, agent integrations, and cloud pipelines that real teams use.</p>
         <div class="hero-cta">
@@ -498,7 +558,10 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 
       <div class="hero-photo">
         <div class="portrait">
-          <span class="orbit" aria-hidden="true"><i></i></span>
+          <svg class="signature" aria-hidden="true" viewBox="0 0 180 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+            <path id="mm-line" d="M3 68 38 8 44 52 78 8 70 68 110 8 116 52 150 8 142 68 177 44"/>
+            <use href="#mm-line" y="6"/><use href="#mm-line" y="12"/><use href="#mm-line" y="18"/>
+          </svg>
           <img src="me.jpg" alt="Michael Mensah smiling in a tan pinstripe suit and floral tie against a green backdrop" width="640" height="640">
         </div>
         <div class="photo-tags">
