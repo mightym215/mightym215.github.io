@@ -321,6 +321,9 @@
     ['about','projects','experience','recognition','skills','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
   }
 
+  // Links from other pages should land right on their section. Only clicks on this page glide.
+  addEventListener('load',function(){setTimeout(function(){root.classList.add('ready');},300);});
+
   var copyBtn=document.getElementById('copyBtn'),addr=document.getElementById('addr'),copyLabel=document.getElementById('copyLabel');
   function selectAddr(){var r=document.createRange();r.selectNodeContents(addr);var s=window.getSelection();s.removeAllRanges();s.addRange(r);copyLabel.textContent='Selected';}
   copyBtn.addEventListener('click',function(){
