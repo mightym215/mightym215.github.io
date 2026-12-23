@@ -81,7 +81,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .side-head{position:sticky;top:104px;display:grid;gap:14px}
 .side-head h2{font-size:clamp(2rem,3.1vw,2.55rem);font-weight:830;font-stretch:120%;letter-spacing:-.03em;line-height:1.03}
 .side-head .sec-sub{max-width:34ch}
-.section{padding-block:clamp(72px,10vw,120px)}
+.section{padding-block:clamp(48px,5.6vw,76px)}
 .section.alt{background:var(--bg-alt);border-block:1px solid var(--line)}
 
 /* buttons */
@@ -427,3 +427,18 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:760;font-stretch:112%;line-
 .next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-block:0 56px}.next a{font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:760;font-stretch:112%;letter-spacing:-.03em;text-decoration:none}.next a:hover{color:var(--accent)}
 .next a.all{font:600 1rem/1.4 var(--f-body);letter-spacing:0;color:var(--accent)}
 @media (max-width:820px){.story section{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.pair .show:last-child{max-width:380px}.nums{grid-template-columns:1fr}.nums span{max-width:none}}
+
+/* ---------- trimmed sections ---------- */
+.roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 44px}
+.roles h3{font-size:1.15rem;font-weight:700;letter-spacing:-.015em}.roles h3 a{text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:2px}.roles p{margin-top:5px;color:var(--muted)}
+#about .about-copy p{margin:0;color:var(--fg);font-size:1.125rem;max-width:62ch}#about .about-copy p+p{margin-top:16px;color:var(--muted);font-size:1.0625rem}#about .about-copy a{color:var(--accent);text-underline-offset:3px}
+.job .job-org{margin-top:6px}
+/* how a project fits together, step by step */
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:f}
+.story .flow{padding:0;gap:0}
+.flow li{position:relative;padding:0 0 22px 46px;counter-increment:f}
+.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.95rem}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:var(--line-2)}
+.flow li:last-child{padding-bottom:0}.flow b{display:block;font-size:1.0625rem}
+.story .flow+p{margin-top:20px}
+@media (max-width:680px){.roles{grid-template-columns:1fr;gap:20px}.section{padding-block:46px}}
