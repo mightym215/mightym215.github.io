@@ -1,0 +1,24 @@
+{
+  "id": "/brazil/",
+  "name": "Brazil 2027 savings",
+  "short_name": "Brazil 2027",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff4dd",
+  "theme_color": "#005542",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

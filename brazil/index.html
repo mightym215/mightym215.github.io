@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brazil 2027 savings</title>
+<meta name="description" content="Savings tracker for our Rio trip, June 11 to 18, 2027.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#005542">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brazil 2027">
+<meta property="og:title" content="Brazil 2027 savings">
+<meta property="og:description" content="Rio de Janeiro, June 11 to 18. Track what you have saved.">
+<meta property="og:image" content="https://mightym215.github.io/brazil/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75..100,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4dd,#07251e);--card:light-dark(#fff,#0e352c);--ink:light-dark(#12372d,#fdf1d8);--mute:light-dark(#4d675e,#b3c7bd);--line:light-dark(#e3d9c0,#24493f);--go:light-dark(#174a9c,#ffd15c);--goink:light-dark(#fff,#12372d);--bar:light-dark(#148a75,#3fb79f);--warn:light-dark(#a8371a,#ff9e78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,.num{font-stretch:75%;font-weight:800;line-height:1.05}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:none;font-weight:650;cursor:pointer}
+button.go{background:var(--go);color:var(--goink);border-color:var(--go)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ff9a73;outline-offset:2px}
+.mute{color:var(--mute)}.warn{color:var(--warn);font-weight:650}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:#005542;color:#fff4dd;padding-block:28px 32px}
+header .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(36px,6vw,52px)}header p{font-size:17px;margin-top:8px;max-width:60ch}
+header button{background:#ffd15c;color:#12372d;border-color:#ffd15c}
+#msg{padding-block:14px}
+</style>
+<header><div class="wrap"><div><h1>Brazil 2027 savings</h1><p id="sum">Loading your plan</p></div></div></header>
+<style>
+#tip{background:#ffd15c;color:#12372d;padding-block:16px}#tip p{max-width:70ch}#tip b{display:block;font-size:18px}
+</style>
+<aside id="tip" hidden><div class="wrap"><b>Add this to your home screen before you start</b><p id="tipt"></p></div></aside>
+<div class="wrap" id="msg" role="status" hidden></div>
+
+<style>
+#trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:24px;padding-block:28px;align-items:start}
+.trip{background:var(--card);border-radius:16px;overflow:hidden}
+.scene{position:relative;height:280px;color:#fff}.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sun{transition:transform .8s ease-out}
+.scene div{position:absolute;left:20px;top:16px;color:#12372d}.scene h2{font-size:42px}.scene p{font-weight:650}
+.in{padding:20px;display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}.in>div:first-child{display:grid;gap:18px;align-content:start}.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.picks button{display:grid;text-align:left;padding:14px 16px;align-content:start}.picks .num{font-size:36px}.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.own label{font-weight:650}.setup{padding:20px;display:grid;gap:16px}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}.top .num{font-size:44px}
+.track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--bar);transition:width .6s}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.pace{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
+.pace label{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pace input{width:110px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding-block:8px}
+.part .track{grid-column:1/-1;height:8px}.part small{font-size:14px;grid-column:1/-1}.part b:nth-child(2){font-variant-numeric:tabular-nums}
+h3{font-size:17px}
+.empty{padding:48px 20px;text-align:center;background:var(--card);border-radius:16px;display:grid;gap:12px;justify-items:center}
+input,select{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);width:100%;font-size:16px}
+</style>
+<main class="wrap"><section id="trips" aria-label="Your trips"></section>
+
+<style>
+#log{padding-block:8px 56px}#log h2{font-size:32px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding-block:8px}
+.row b{font-variant-numeric:tabular-nums}.row small{font-size:14px;display:block;overflow-wrap:anywhere}
+.loghead{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;margin-bottom:12px}.loghead select{width:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#12372d;color:#fff4dd;padding:8px 8px 8px 18px;border-radius:10px;display:flex;gap:14px;align-items:center;box-shadow:0 0 0 1px #fff4dd55;max-width:calc(100% - 32px)}#toast button{border-color:#ffd15c;color:#ffd15c}
+</style>
+<section id="log"><h2>Your activity</h2><div id="rows"></div></section>
+<style>
+#dates{padding-block:8px 48px}#dates h2{font-size:32px}#dates p{max-width:70ch;margin-top:6px}
+#win{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.w{background:var(--card);border-radius:12px;padding:18px;display:grid;gap:4px;align-content:start}.w .num{font-size:30px;margin-block:8px 2px}
+@media(min-width:960px){#win{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:480px){#win{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:0 40px}
+</style>
+<section id="dates"><h2>June 11 to 18 is confirmed</h2><p>Fly out Thursday, June 10 and land in Rio Friday, June 11. Leave Rio Friday, June 18 and get home Saturday, June 19. That is 7 nights and 6 full days.</p><p><b>The Airbnb is locked in at $185.92 each.</b></p><h3 style="margin-top:22px">Flight + Airbnb by airport</h3><p>The JFK nonstop is the one to beat. All seven of us together came to $4,569, about $653 each, booking direct with Gol.</p><div id="win"></div><p class="mute" style="margin-top:14px">Google Flights, checked Dec 24, 2026 for June 10 to 18. These do not update by themselves, and a checked bag can cost extra, so look again before booking.</p><p><a style="color:inherit;font-weight:650" href="https://www.google.com/travel/flights?q=round%20trip%20flights%20from%20JFK%20to%20GIG%20on%202027-06-10%20through%202027-06-18&amp;curr=USD">See the JFK price right now</a></p></section>
+<footer class="mute" id="where"></footer></main>
+<div id="toast" role="status" hidden><span id="toastt"></span><button id="undo">Undo</button></div>
+
+<style>
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:22px;width:min(560px,calc(100% - 24px));max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#00201acc}dialog h2{font-size:30px;margin-bottom:14px}
+form{display:grid;gap:14px}form label{display:grid;gap:4px;font-weight:650}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.chk{display:flex;align-items:center;gap:10px}.chk input{width:22px;min-height:22px;flex:none}
+.prow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:6px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.end{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.end .del{margin-right:auto;color:var(--warn)}
+</style>
+<dialog id="ed" aria-labelledby="edh"><h2 id="edh"></h2><form id="ef">
+<div class="two"><label>Type<select id="ekind"><option value="save">Saved</option><option value="spend">Spent</option></select></label><label hidden>Trip<select id="etrip"></select></label></div>
+<div class="two"><label>Amount ($)<input id="eamt" type="number" inputmode="decimal" min="0.01" step="0.01" required></label><label>Date<input id="edate" type="date" required></label></div>
+<label id="epartl">Budget part<select id="epart"></select></label>
+<label>Note, if you want one<input id="enote" maxlength="80"></label>
+<div class="end"><button type="button" data-close>Cancel</button><button class="go">Save</button></div></form></dialog>
+
+<dialog id="td" aria-labelledby="tdh"><h2 id="tdh"></h2><form id="tf">
+<div class="two"><label hidden>Trip name<input id="tname" maxlength="40"></label><label>Goal ($)<input id="tgoal" type="number" inputmode="decimal" min="1" step="0.01" required></label></div>
+<div class="two"><label hidden>Where and when<input id="twhen" maxlength="60" placeholder="City, month"></label><label hidden>Picture<select id="tscene"><option value="rio">Mountains and bay</option><option value="miami">Palms and skyline</option><option value="sea">Open sea</option></select></label></div>
+<div class="two"><label>Have it saved by<input id="tby" type="date"></label><label>I save<select id="tevery"><option value="7">Every week</option><option value="14">Every two weeks</option><option value="30">Every month</option></select></label></div>
+<label>Next deposit date<input id="tanchor" type="date" required></label>
+<label class="chk" hidden><input id="tmaybe" type="checkbox">Still a maybe</label>
+<div><h3>Split the budget</h3><p class="mute" style="margin-bottom:10px">Name, amount and the date you need it by. The date is optional.</p><div id="parts"></div><button type="button" id="addpart">Add a part</button> <span id="psum" class="mute"></span></div>
+<div class="end"><button type="button" class="del" id="tdel" hidden>Delete trip</button><button type="button" data-close>Cancel</button><button class="go">Save</button></div></form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const N=v=>Number.isFinite(+v)?+v:0,cents=v=>Math.round(N(v)*100)/100;
+const usd=v=>{v=cents(v);return v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)},today=()=>iso(new Date());
+const nice=(s,w)=>s?D(s).toLocaleDateString('en-US',{weekday:w?'short':undefined,month:'short',day:'numeric',year:s.slice(0,4)===today().slice(0,4)||w?undefined:'numeric'}):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let db=null,trips=[],ents=[],got={t:0,e:0},cur=null,fil='all',undoFn=null,tt,armed=0;
+
+const say=(m,bad)=>{$('msg').textContent=m||'';$('msg').hidden=!m;$('msg').className='wrap'+(bad?' warn':'')};
+const act=async f=>{try{await f();say('');return true}catch(e){say('That did not save. Check your connection and try again.',1);return false}};
+
+// deposit dates from today through a date
+function paydays(t,end){
+  const out=[],a=D(t.anchor||today()),now=today(),ev=N(t.every)||14;
+  const did=ents.some(e=>e.trip===t.id&&e.kind==='save'&&e.date===now);
+  for(let i=0;i<1500;i++){
+    let d;
+    if(ev===30){d=new Date(a.getFullYear(),a.getMonth()+i,1);d.setDate(Math.min(a.getDate(),new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}
+    else d=new Date(a.getFullYear(),a.getMonth(),a.getDate()+i*ev);
+    const s=iso(d);
+    if(end&&s>end)break;
+    if(s>now||(s===now&&!did)){out.push(s);if(!end)break}
+  }
+  return out;
+}
+function calc(t){
+  const sum=k=>cents(ents.filter(e=>e.trip===t.id&&e.kind===k).reduce((a,e)=>a+N(e.amount),0));
+  const saved=sum('save'),spent=sum('spend'),goal=N(t.goal),left=Math.max(0,cents(goal-saved));
+  const parts=[...(t.parts||[])].sort((a,b)=>(a.by||'9999')<(b.by||'9999')?-1:(a.by||'9999')>(b.by||'9999')?1:0);
+  let pool=saved,run=0,pace=0,late=false;
+  const need=(amt,by)=>{const r=amt-saved;if(r<=0||!by)return;const n=paydays(t,by).length;if(n)pace=Math.max(pace,Math.ceil(r/n-1e-9));else late=true};
+  const ps=parts.map(p=>{const a=N(p.amount),f=Math.min(a,Math.max(0,pool));pool-=a;run+=a;need(Math.min(run,goal),p.by||t.by);return{...p,amount:a,fill:cents(f),spent:cents(ents.filter(e=>e.trip===t.id&&e.kind==='spend'&&e.part===p.id).reduce((x,e)=>x+N(e.amount),0))}});
+  need(goal,t.by);
+  return{saved,spent,goal,left,ps,over:cents(run-goal),pace,late,days:t.by?paydays(t,t.by):[],next:paydays(t)[0],pct:goal?Math.min(1,saved/goal):0};
+}
+
+const scenes={
+rio:p=>`<rect width="600" height="260" fill="#ffd98a"/><rect y="120" width="600" height="140" fill="#ffb98a"/><g class="sun" style="transform:translateY(${-130*p}px)"><circle cx="430" cy="185" r="44" fill="#fff4dd"/><circle cx="430" cy="185" r="34" fill="#ff7f5c"/></g>
+<path d="M0 205C50 160 90 176 130 150S200 172 250 182 330 160 380 176 480 142 520 156 580 170 600 160V260H0Z" fill="#5fae9c"/>
+<path d="M282 212C296 150 306 96 338 92 374 92 386 150 408 212Z" fill="#148a75"/><path d="M338 92C374 92 386 150 408 212H350C358 160 352 110 338 92Z" fill="#0d6d5c"/>
+<path d="M190 214C206 176 236 164 262 178 284 188 294 200 304 214Z" fill="#0d6d5c"/><path d="M226 172L342 94" stroke="#12372d" stroke-width="1.5"/><rect x="276" y="133" width="13" height="8" rx="2" fill="#174a9c"/>
+<rect y="210" width="600" height="50" fill="#174a9c"/><path d="M400 222h70M420 232h46M110 226h90M260 238h60" stroke="#fff4dd" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<path d="M0 260V226C70 214 130 236 190 260ZM600 260V218C550 222 500 240 470 260Z" fill="#005542"/>`,
+miami:p=>`<rect width="600" height="260" fill="#9fdcdc"/><rect y="125" width="600" height="135" fill="#ffc9b0"/><g class="sun" style="transform:translateY(${-130*p}px)"><circle cx="400" cy="190" r="44" fill="#fff4dd"/><circle cx="400" cy="190" r="34" fill="#ffd15c"/></g>
+<path d="M210 214V150h40v-16h30v80h16v-96h34v96h14v-60h46v60h12v-84l18-14 18 14v84h14v-50h52v50Z" fill="#ff8f73"/><path d="M280 134v80h-14v-80ZM330 118v96h-12v-96ZM390 154v60h-14v-60ZM438 130v84h-12v-93ZM504 164v50h-14v-50Z" fill="#dd6950"/>
+<path d="M220 162h20M220 174h20M220 186h20M304 132h8M304 146h8M304 160h8M352 168h18M352 182h18M462 178h20M462 192h20" stroke="#fff4dd" stroke-width="4"/>
+<rect y="210" width="600" height="24" fill="#148a75"/><path d="M0 232C160 222 420 240 600 228V260H0Z" fill="#ffe3a6"/>
+<path d="M546 250C552 200 548 160 534 118" stroke="#7a4a2c" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M534 118C506 92 478 98 464 122 490 112 512 114 534 118ZM534 118C520 84 494 72 470 78 498 88 516 102 534 118ZM534 118C552 84 580 78 600 88 574 94 552 104 534 118ZM534 118C562 104 590 112 600 136 576 122 556 118 534 118ZM534 118C514 128 504 146 506 168 518 148 528 134 534 118Z" fill="#005542"/>`,
+sea:p=>`<rect width="600" height="260" fill="#bfe3e6"/><g class="sun" style="transform:translateY(${-120*p}px)"><circle cx="420" cy="190" r="42" fill="#ffd15c"/></g><rect y="175" width="600" height="85" fill="#148a75"/><path d="M0 205C100 190 200 220 300 205S500 190 600 208V260H0Z" fill="#0d6d5c"/><path d="M300 192h90l-16 20h-58Z" fill="#fff4dd"/><path d="M340 188V110L388 184ZM334 188V126L304 184Z" fill="#ff9a73"/><path d="M0 232C120 218 240 246 360 232S540 226 600 236V260H0Z" fill="#005542"/>`};
+
+function plan(t,c){
+  if(c.left<=0)return'<p><b>Goal reached.</b> Everything for this trip is covered.</p>';
+  if(!t.by)return`<p><b>${usd(c.left)} to go.</b> Set a date and this will tell you how much to save each time.</p><div><button data-a="edit">Set a date</button></div>`;
+  if(!c.days.length)return`<p class="warn">${usd(c.left)} to go and no deposit dates left before ${nice(t.by)}. Move the date or add the rest now.</p>`;
+  const f=N(t.plan)||c.pace,end=cents(c.saved+f*c.days.length),short=cents(c.goal-end);
+  return`<p><b>Save ${usd(c.pace)} ${({7:'every week',14:'every two weeks',30:'every month'})[N(t.every)]||'every two weeks'}</b> to hit ${usd(c.goal)} by ${nice(t.by)}. That is ${c.days.length} deposit${c.days.length>1?'s':''}, next one ${nice(c.next,1)}.</p>${c.late?'<p class="warn">One part is due before your next deposit and is not covered yet.</p>':''}
+  <label>What if I save <input id="plan-${esc(t.id)}" data-plan type="number" inputmode="decimal" min="0" step="1" value="${f}"> each time?</label><p class="res ${short>0?'warn':''}">${res(t,f,end,short)}</p>`;
+}
+const res=(t,f,end,short)=>short>0?`You would have ${usd(end)} by ${nice(t.by)}, ${usd(short)} short.`:`You would have ${usd(end)} by ${nice(t.by)}. That covers it.`;
+
+function card(t){
+  const c=calc(t);
+  return`<article class="trip" data-id="${esc(t.id)}">${scenery(c.pct)}
+  <div class="in"><div><div><div class="top"><span class="num">${usd(c.saved)}</span><span>saved of ${usd(c.goal)}</span></div><div class="track" role="progressbar" aria-label="Saved" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(c.pct*100)}"><i style="width:${c.pct*100}%"></i></div>${c.spent?`<p style="margin-top:8px">${usd(c.spent)} spent so far. ${c.spent>c.saved?`<span class="warn">${usd(c.spent-c.saved)} more than you saved.</span>`:usd(c.saved-c.spent)+' still in the fund.'}</p>`:''}</div>
+  <div class="btns"><button class="go" data-a="save">Add savings</button><button data-a="spend">Log spending</button><button data-a="edit">Edit my plan</button></div>
+  <div class="pace">${plan(t,c)}</div></div>
+  <div><h3>Where the money goes</h3>${c.ps.map(p=>`<div class="part"><b>${esc(p.name)}</b><b>${usd(p.amount)}</b><div class="track"><i style="width:${p.amount?p.fill/p.amount*100:0}%"></i></div><small class="mute">${p.fill>=p.amount?'Funded':usd(p.fill)+' funded'}${p.by&&p.fill<p.amount?', need it by '+nice(p.by):''}${p.spent?', '+usd(p.spent)+' spent':''}${p.spent>p.amount?` <span class="warn">${usd(p.spent-p.amount)} over</span>`:''}</small></div>`).join('')}
+  ${c.over<0?`<div class="part"><span class="mute">${c.ps.length?'Not assigned yet':'Nothing split out yet. Edit your plan to add flights, lodging and food.'}</span><b>${usd(-c.over)}</b></div>`:c.over>0?`<p class="warn">Your parts add up to ${usd(c.over)} more than the goal.</p>`:''}</div></div></article>`;
+}
+const scenery=p=>`<div class="scene"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${scenes.rio(p)}</svg><div><h2>Rio de Janeiro</h2><p>June 11 to 18, 2027</p></div></div>`;
+const setup=()=>`<article class="trip">${scenery(0)}<div class="setup"><div><h3>Pick your savings goal</h3><p class="mute">This is per person and you can change it any time.</p></div><div class="picks">${[[1400,'Lower target'],[1750,'Trip target in the guide'],[2100,'Extra room']].map(([g,l])=>`<button data-goal="${g}"><span class="num">${usd(g)}</span><span>${l}</span></button>`).join('')}</div><div class="own"><label>Or your own number ($)<input id="own" type="number" inputmode="decimal" min="1" step="1"></label><button class="go" id="owngo">Use this goal</button></div></div></article>`;
+// flights and lodging first, then spending money, then whatever is left
+function split(g){let left=g;return[['flights','Flights',1000,'2027-03-12'],['airbnb','Airbnb share',185.92,'2027-04-09'],['fun','Food, rides, fun and buffer',500,'2027-06-04'],['extra','Extra room',1e9,'2027-06-04']].map(([id,name,a,by])=>{const x=cents(Math.min(a,left));left=cents(left-x);return{id,name,amount:x,by}}).filter(p=>p.amount>0)}
+const start=g=>{g=cents(g);if(g>0)act(()=>db.doc('trips/brazil').set({name:'Brazil',goal:g,when:'June 2027',scene:'rio',by:'2027-06-04',every:14,anchor:'2027-01-01',maybe:false,plan:null,order:1,parts:split(g)}))};
+function draw(){
+  if(!got.t||!got.e)return;
+  const f=document.activeElement;
+  if(f&&f.matches('[data-plan],#own')&&!(f.id==='own'&&trips.length)){pend=1;return}
+  const t=trips[0];
+  $('log').hidden=!t;
+  if(!t){$('sum').textContent='Everyone going tracks their own savings here. Only you can see yours.';$('trips').innerHTML=setup();return}
+  const c=calc(t);
+  $('sum').textContent=c.left<=0?'You hit your goal. Rio is covered.':c.pace&&c.next&&t.by?`Your next deposit is ${usd(c.pace)} on ${nice(c.next,1)}. Only you can see your savings.`:'Only you can see your savings.';
+  $('trips').innerHTML=card(t);
+  const list=[...ents].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:N(b.at)-N(a.at));
+  $('rows').innerHTML=list.map(e=>{const p=(t.parts||[]).find(p=>p.id===e.part);return`<div class="row" data-e="${esc(e.id)}"><div>${e.kind==='spend'?'Spent':'Saved'}<small class="mute">${esc([nice(e.date),p&&p.name,e.note].filter(Boolean).join(', '))}</small></div><b>${usd(e.amount)}</b><span class="btns"><button data-a="ee">Edit</button><button data-a="ed">Delete</button></span></div>`}).join('')||'<p class="mute">Nothing logged yet. Your deposits and spending will show up here.</p>';
+}
+$('win').innerHTML=[['JFK nonstop','Gol, about 10 hours. Out 11:00 PM, home 6:55 AM',653,'each for seven'],['JFK, one stop','Copa through Panama, 14 hours going',673,'for one person'],['Newark, one stop','American through Miami, 13 hours going',841,'for one person'],['Philly, one stop','American through Miami, 15 hours going',1328,'for one person']].map(([a,b,f,n])=>`<div class="w"><h3>${a}</h3><span class="mute">${b}</span><span class="num">${usd(Math.round(f+185.92))}</span><span>${usd(f)} flight ${n}, plus the Airbnb</span></div>`).join('');
+let pend=0;
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend){pend=0;draw()}}));
+
+function toast(m,f){undoFn=f;$('toastt').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
+$('undo').onclick=()=>{$('toast').hidden=true;undoFn&&act(undoFn)};
+const strip=o=>{const{id,...r}=o;return r};
+
+function fillParts(sel){const t=trips.find(t=>t.id===$('etrip').value);$('epart').innerHTML='<option value="">No part</option>'+((t&&t.parts)||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$('epart').value=sel||'';if($('epart').selectedIndex<0)$('epart').value='';$('epartl').hidden=$('ekind').value!=='spend'}
+function openEnt(e,isNew){
+  cur={d:'e',id:e.id||null,at:e.at};$('edh').textContent=isNew?(e.kind==='spend'?'Log spending':'Add savings'):'Edit entry';
+  $('etrip').innerHTML=trips.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
+  $('ekind').value=e.kind;$('etrip').value=e.trip;$('eamt').value=e.amount??'';$('edate').value=e.date||today();$('enote').value=e.note||'';fillParts(e.part);
+  $('ed').showModal();$('eamt').focus();
+}
+$('ekind').onchange=$('etrip').onchange=()=>fillParts($('epart').value);
+const readEnt=()=>({kind:$('ekind').value,trip:$('etrip').value,amount:$('eamt').value===''?'':cents($('eamt').value),date:$('edate').value,note:$('enote').value.trim(),part:$('ekind').value==='spend'?$('epart').value:''});
+$('ef').onsubmit=async ev=>{ev.preventDefault();const o={...readEnt(),at:cur.at||Date.now()},id=cur.id||uid();if(!(o.amount>0))return;if(await act(()=>db.doc('entries/'+id).set(o)))$('ed').close()};
+
+const prow=p=>`<div class="prow" data-p="${esc(p.id)}"><input aria-label="Part name" placeholder="Flights" maxlength="40" value="${esc(p.name)}"><input aria-label="Part amount in dollars" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Amount" value="${esc(p.amount)}"><input aria-label="Need it by" type="date" value="${esc(p.by)}"><button type="button" data-rm>Remove</button></div>`;
+const readParts=()=>[...$('parts').children].map(r=>{const i=r.querySelectorAll('input');return{id:r.dataset.p,name:i[0].value.trim(),amount:i[1].value===''?'':cents(i[1].value),by:i[2].value}});
+const psum=()=>{const s=readParts().reduce((a,p)=>a+N(p.amount),0);$('psum').textContent=s?usd(s)+' of '+usd($('tgoal').value)+' assigned':''};
+const readTrip=()=>({name:$('tname').value.trim(),goal:cents($('tgoal').value),when:$('twhen').value.trim(),scene:$('tscene').value,by:$('tby').value,every:N($('tevery').value),anchor:$('tanchor').value,maybe:$('tmaybe').checked,parts:readParts()});
+function openTrip(t,id){
+  cur={d:'t',id};armed=0;$('tdh').textContent='Edit my plan';
+  $('tname').value=t.name||'';$('tgoal').value=t.goal||'';$('twhen').value=t.when||'';$('tscene').value=t.scene||'sea';$('tby').value=t.by||'';$('tevery').value=t.every||14;$('tanchor').value=(id&&paydays(t)[0])||t.anchor||today();$('tmaybe').checked=!!t.maybe;
+  $('parts').innerHTML=(t.parts||[]).map(prow).join('');psum();$('td').showModal();
+}
+$('addpart').onclick=()=>{$('parts').insertAdjacentHTML('beforeend',prow({id:uid(),name:'',amount:'',by:''}));$('parts').lastElementChild.querySelector('input').focus()};
+$('parts').onclick=e=>{if(e.target.matches('[data-rm]')){e.target.closest('.prow').remove();psum()}};$('tf').oninput=psum;
+$('tf').onsubmit=async ev=>{ev.preventDefault();const o=readTrip();if(!o.name||!(o.goal>0))return;o.parts=o.parts.filter(p=>p.name||p.amount).map(p=>({...p,name:p.name||'Other',amount:N(p.amount)}));
+  const old=trips.find(t=>t.id===cur.id);o.plan=old?.plan??null;o.order=old?.order??Date.now();
+  if(await act(()=>db.doc('trips/'+(cur.id||uid())).set(o)))$('td').close()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+$('trips').onclick=e=>{const g=e.target.closest('[data-goal]');if(g)return start(g.dataset.goal);if(e.target.id==='owngo'){const v=$('own').value;return start(v)}const a=e.target.dataset.a,id=e.target.closest('.trip')?.dataset.id,t=trips.find(t=>t.id===id);if(!a||!t)return;
+  if(a==='edit')return openTrip(t,id);const c=calc(t);openEnt({kind:a,trip:id,amount:a==='save'&&c.pace?Math.min(N(t.plan)||c.pace,c.left):''},true)};
+$('trips').addEventListener('input',e=>{if(!e.target.matches('[data-plan]'))return;const t=trips.find(t=>t.id===e.target.closest('.trip').dataset.id),c=calc(t),f=N(e.target.value),end=cents(c.saved+f*c.days.length),s=cents(c.goal-end),r=e.target.closest('.pace').querySelector('.res');r.textContent=res(t,f,end,s);r.classList.toggle('warn',s>0)});
+$('trips').addEventListener('change',e=>{if(!e.target.matches('[data-plan]'))return;const id=e.target.closest('.trip').dataset.id,v=N(e.target.value);act(()=>db.doc('trips/'+id).update({plan:v>0?cents(v):null}))});
+$('rows').onclick=e=>{const a=e.target.dataset.a,x=ents.find(x=>x.id===e.target.closest('.row')?.dataset.e);if(!x)return;if(a==='ee')openEnt(x);if(a==='ed')act(()=>db.doc('entries/'+x.id).delete()).then(ok=>ok&&toast(usd(x.amount)+' entry deleted',()=>db.doc('entries/'+x.id).set(strip(x))))};
+
+// keep a half filled form through a page update
+let held=null;
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>$('ed').open?{cur,o:readEnt()}:$('td').open?{cur,o:readTrip()}:{});
+const back=()=>{if(!held?.cur||!got.t||!got.e)return;const h=held;held=null;if(h.cur.d==='e')openEnt({...h.o,id:h.cur.id,at:h.cur.at},!h.cur.id);else openTrip(h.o,h.cur.id)};
+if(hot?.ready)hot.ready(d=>{held=d||null;back()});else held=hot?.data||null;
+
+// People who can save to the shared app get a private spot there. Everyone else saves in their own browser.
+const KEY='brazil2027';
+const readL=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+function take(m){trips=[];ents=[];for(const[k,v]of Object.entries(m)){if(k==='trip-brazil')trips.push({...v,id:'brazil'});else if(k.startsWith('e-'))ents.push({...v,id:k.slice(2)})}got.t=got.e=1;draw();back()}
+const key=p=>p.replace(/^trips\//,'trip-').replace(/^entries\//,'e-');
+function local(){
+  const put=f=>{const m=readL();f(m);localStorage.setItem(KEY,JSON.stringify(m));take(m)};
+  db={doc:p=>{const k=key(p);return{set:async o=>put(m=>m[k]=o),update:async o=>put(m=>Object.assign(m[k],o)),delete:async()=>put(m=>delete m[k])}}};
+  addEventListener('storage',e=>e.key===KEY&&take(readL()));
+  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),phone=ios||/Android/.test(navigator.userAgent);
+  $('where').textContent=app?'Your numbers are saved in this app on this phone. Deleting the app erases them.':'Your numbers are saved in this browser on this device. Use the same one each time, and clearing its data will erase them.';
+  if(phone&&!app){$('tipt').textContent=ios?'Open this page in Safari, tap Share, then Add to Home Screen, and use it from that icon every time. Safari can erase your numbers if you only use the page, and they do not carry over to the icon.':'Open the browser menu, tap Add to Home screen or Install, and use it from that icon every time.';$('tip').hidden=false}
+  navigator.storage?.persist?.().catch(()=>{});
+  take(readL());
+}
+(async()=>{
+  const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+  let d=null,id=null;
+  try{const u=await wait(window.claude?.use?.('user'),8000);
+    if(u&&(await u.canEdit()||await u.can('data.write'))){id=await u.id();d=id&&await wait(window.claude.use('db'),20000);
+      if(!d){$('sum').textContent='Your plan could not load.';say('Your saved plan could not load. Reload to try again.',1);return}}
+  }catch{}
+  if(!d)return local();
+  const base='data/users/'+id,slow=setTimeout(()=>say('Still trying to reach your saved plan.',1),10000);
+  db={doc:p=>d.doc(base+'/'+key(p))};
+  $('where').textContent='Your numbers are saved to your Claude account and only you can see them.';
+  d.collection(base).onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(slow);if(!got.t)say('');take(Object.fromEntries(s.docs.map(x=>[x.id,x.data()])))},()=>{clearTimeout(slow);say('Your saved plan could not load. Reload to try again.',1)});
+})();
+}
+</script></body></html>
